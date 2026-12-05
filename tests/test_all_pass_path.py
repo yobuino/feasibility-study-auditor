@@ -30,6 +30,8 @@ class T(unittest.TestCase):
         r = sh(S("financial_recalc.py"), cls.rc_in, "--out", cls.rc_out)
         assert r.returncode == 0, r.stdout + r.stderr
         cls.recalc = json.load(open(cls.rc_out))
+                if not os.path.exists(STRONG):
+            raise unittest.SkipTest("evals/files/strong-study.md not present (evals are not shipped in the .skill package)")
 
     def quote(self, k):
         cands = [(i + 1, l) for i, l in enumerate(self.lines) if len(l) > 70 and not l.startswith("|") and not l.startswith("[[")]
