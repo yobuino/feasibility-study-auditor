@@ -1,0 +1,16 @@
+{
+  "extracted_at": "2026-12-03T17:45:30",
+  "files": [
+    {
+      "file": "weak-study.md",
+      "sha256": "ae5dcce4b9354f347de1ae405ab5476e4395f7a9fd4627c28ffb9ff046ad43b3",
+      "status": "ok",
+      "lines": 42
+    }
+  ],
+  "warnings": [],
+  "document_txt": "/tmp/weak/document.txt",
+  "document_sha256": "0bb65e7708e689f70f863b5f65059844f41adfeb2a6412bef4c06c77599fa0a0",
+  "total_lines": 43,
+  "total_words": 245
+}

@@ -1,0 +1,122 @@
+{
+  "currency": "DZD",
+  "period": "annual",
+  "periods_per_year": 1,
+  "first_flow_at_t0": true,
+  "tolerances": {
+    "npv_relative": 0.01,
+    "npv_absolute": 0.0,
+    "irr_percentage_point": 0.001,
+    "payback_periods": 0.1,
+    "mirr_percentage_point": 0.001,
+    "dscr_absolute": 0.05,
+    "tie_relative": 0.001,
+    "tie_absolute": 0.0
+  },
+  "inputs_echo": {
+    "discount_rate": 0.12,
+    "discount_rate_basis": "effective_annual",
+    "finance_rate": null,
+    "reinvest_rate": null
+  },
+  "comparisons": [
+    {
+      "metric": "npv",
+      "claimed": 48500000.0,
+      "recomputed": 40773420.70779656,
+      "within_tolerance": false
+    },
+    {
+      "metric": "irr (effective_annual)",
+      "claimed": 0.28,
+      "recomputed": 0.24976165638453685,
+      "all_roots": [
+        0.24976165638453685
+      ],
+      "within_tolerance": false
+    },
+    {
+      "metric": "payback_years",
+      "claimed": 2.5,
+      "recomputed": 3.0,
+      "within_tolerance": false
+    }
+  ],
+  "reconciliation": {
+    "sources_uses": {
+      "sources_total": 90000000.0,
+      "uses_total": 105000000.0,
+      "difference": -15000000.0,
+      "balanced": false
+    }
+  },
+  "flags": [
+    {
+      "code": "NPV_MISMATCH",
+      "detail": "Claimed NPV 48500000.00 vs recomputed 40773420.71 (declared effective_annual|first_flow_at_t0=True); no alternative basis explains it."
+    },
+    {
+      "code": "IRR_MISMATCH",
+      "detail": "Claimed IRR 0.2800 vs recomputed 0.2498 (effective_annual)."
+    },
+    {
+      "code": "PAYBACK_MISMATCH",
+      "detail": "Claimed payback 2.50 years vs recomputed 3.00 years."
+    },
+    {
+      "code": "SOURCES_USES_UNBALANCED",
+      "detail": "Sources 90000000.00 vs uses 105000000.00 (difference -15000000.00)."
+    }
+  ],
+  "warnings": [],
+  "notes": [],
+  "n_periods": 6,
+  "sign_changes": 1,
+  "discount_rate_per_period": 0.1200000000000001,
+  "annual_equivalent_rate": 0.1200000000000001,
+  "npv": 40773420.70779656,
+  "npv_undiscounted_sum": 105000000.0,
+  "npv_diagnosis": {
+    "alternatives": {
+      "effective_annual|first_flow_at_t0=True": 40773420.70779656,
+      "effective_annual|first_flow_at_t0=False": 36404839.917675495,
+      "nominal_annual|first_flow_at_t0=True": 40773420.70779656,
+      "nominal_annual|first_flow_at_t0=False": 36404839.917675495,
+      "effective_per_period|first_flow_at_t0=True": 40773420.70779656,
+      "effective_per_period|first_flow_at_t0=False": 36404839.917675495
+    },
+    "alternatives_matching_claimed": []
+  },
+  "irr_roots_per_period": [
+    0.24976165638453696
+  ],
+  "irr_roots_annual_effective": [
+    0.24976165638453685
+  ],
+  "irr_roots_annual_nominal": [
+    0.24976165638453696
+  ],
+  "irr_unique": true,
+  "payback_periods": 3.0,
+  "payback_years": 3.0,
+  "discounted_payback_periods": 3.698987520000001,
+  "min_cumulative_cash_flow": -100000000.0,
+  "flag_to_red_flag": {
+    "NPV_MISMATCH": "RF-04",
+    "IRR_MISMATCH": "RF-04",
+    "MIRR_MISMATCH": "RF-04",
+    "PAYBACK_MISMATCH": "RF-04",
+    "BREAKEVEN_MISMATCH": "RF-04",
+    "DSCR_MISMATCH": "RF-04",
+    "RATE_BASIS_MISMATCH": "RF-05",
+    "SOURCES_USES_UNBALANCED": "RF-03",
+    "CASH_ROLLFORWARD_BREAK": "RF-03",
+    "BALANCE_SHEET_UNBALANCED": "RF-03",
+    "TERMINAL_VALUE_DRIVES_NPV": "RF-09"
+  },
+  "red_flags_implied": [
+    "RF-03",
+    "RF-04"
+  ],
+  "any_comparison_outside_tolerance": true
+}

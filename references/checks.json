@@ -1,0 +1,2277 @@
+{
+  "meta": {
+    "checklist_version": "1.0.0",
+    "derived_from": "economic-feasibility-studies SKILL.md (uploaded file economic-feasibility-studies-skill.md)",
+    "derived_from_sha256": "5bdacde95c01a02b04ef393d10ffc7e830c24a9b95f098eedc25b8cc38d9ea5e",
+    "derived_from_lines": 102,
+    "note": "Derived from SKILL.md only. The standard's reference files (methodology.md, financial-model.md, market-research.md, sector-adapters.md, report-template.md, quality-checklist.md, input-schema.yaml, feasibility_model.py) were not available when this checklist was written.",
+    "statuses": [
+      "pass",
+      "partial",
+      "fail",
+      "not_applicable",
+      "not_assessable"
+    ],
+    "status_points": {
+      "pass": 1.0,
+      "partial": 0.5,
+      "fail": 0.0
+    },
+    "tiers": [
+      "screen",
+      "standard",
+      "full"
+    ],
+    "doc_types": [
+      "feasibility_study",
+      "business_plan"
+    ],
+    "severity_weights": {
+      "critical": 3,
+      "major": 2,
+      "minor": 1
+    },
+    "spot_check_minimum": {
+      "screen": 5,
+      "standard": 10,
+      "full": 10
+    },
+    "verdict_rules": {
+      "inconclusive_if_coverage_below": 60,
+      "does_not_conform_if": "confirmed blocker red flag OR critical_fail >= 3 OR score < 50",
+      "partially_conforms_if": "critical_fail >= 1 OR score < 70 OR confirmed major red flag",
+      "conforms_if": "score >= 85 AND critical_partial <= 1 AND critical_not_assessable == 0 AND coverage >= 80 AND no confirmed red flag",
+      "otherwise": "conforms_with_gaps"
+    },
+    "recalc_tolerances": {
+      "npv_relative": 0.01,
+      "npv_absolute": 0.0,
+      "irr_percentage_point": 0.001,
+      "payback_periods": 0.1
+    }
+  },
+  "groups": {
+    "A": "Framing and screening",
+    "B": "Evidence and assumptions",
+    "C": "Market and competition",
+    "D": "Technical and operational",
+    "E": "Legal, regulatory, environmental and social",
+    "F": "Financial model",
+    "G": "Scenarios and risk",
+    "H": "Alternatives",
+    "I": "Decision and next steps",
+    "J": "Output structure and communication"
+  },
+  "checks": [
+    {
+      "id": "A1",
+      "group": "A",
+      "group_name": "Framing and screening",
+      "title": "Decision and decision-maker stated",
+      "source": "Operating rule 1; Step 1",
+      "severity": "critical",
+      "weight": 3,
+      "tiers": [
+        "screen",
+        "standard",
+        "full"
+      ],
+      "bp": "adapt",
+      "bp_note": "For a business plan the decision is typically a funding, lending or launch decision.",
+      "conditional": null,
+      "artifact_dependent": false,
+      "negative_check": false,
+      "requirement": "The document states which decision it supports (invest, lend, build, pilot, expand...) and who takes that decision.",
+      "look_for": [
+        "decision",
+        "decision-maker",
+        "board",
+        "investor",
+        "lender",
+        "go/no-go"
+      ],
+      "pass": "Decision AND decision-maker are both explicit.",
+      "partial": "Decision is implied by context, or the decision-maker is missing.",
+      "fail": "Neither the decision nor the decision-maker can be identified.",
+      "fix": "Add a decision brief at the front: the decision, the decision-maker, the decision date.",
+      "signals": [
+        "decision_statement"
+      ],
+      "linked_red_flags": []
+    },
+    {
+      "id": "A2",
+      "group": "A",
+      "group_name": "Framing and screening",
+      "title": "Study parameters declared",
+      "source": "Operating rule 1",
+      "severity": "major",
+      "weight": 2,
+      "tiers": [
+        "screen",
+        "standard",
+        "full"
+      ],
+      "bp": "same",
+      "bp_note": null,
+      "conditional": null,
+      "artifact_dependent": false,
+      "negative_check": false,
+      "requirement": "Six parameters are stated: geography, currency, base date, study horizon, implementation date, project stage.",
+      "look_for": [
+        "geography/country",
+        "currency",
+        "base date/base year",
+        "horizon",
+        "implementation/launch date",
+        "stage"
+      ],
+      "pass": "All six parameters are stated.",
+      "partial": "Four or five of the six are stated.",
+      "fail": "Three or fewer are stated.",
+      "fix": "Add a parameter block (geography, currency, base date, horizon, implementation date, stage) on page 1 of the study.",
+      "signals": [
+        "geography",
+        "currency",
+        "base_date",
+        "horizon",
+        "implementation_date",
+        "project_stage"
+      ],
+      "linked_red_flags": []
+    },
+    {
+      "id": "A3",
+      "group": "A",
+      "group_name": "Framing and screening",
+      "title": "Decision brief complete",
+      "source": "Step 1",
+      "severity": "major",
+      "weight": 2,
+      "tiers": [
+        "standard",
+        "full"
+      ],
+      "bp": "adapt",
+      "bp_note": null,
+      "conditional": null,
+      "artifact_dependent": false,
+      "negative_check": false,
+      "requirement": "The brief covers: problem/opportunity, product or service, customers/beneficiaries, location, capacity, ownership, funding need, target return, constraints, alternatives, decision date (11 items).",
+      "look_for": [
+        "problem/opportunity",
+        "product/service",
+        "customers",
+        "location",
+        "capacity",
+        "ownership",
+        "funding need",
+        "target return",
+        "constraints",
+        "alternatives",
+        "decision date"
+      ],
+      "pass": "At least 9 of 11 items present, including product/service, customers, location, capacity and funding need.",
+      "partial": "6 to 8 of 11 items present, or 9+ but one of the five mandatory items is missing.",
+      "fail": "5 or fewer items present.",
+      "fix": "Write the 11-item decision brief; mark any item that is genuinely unknown as 'not provided'.",
+      "signals": [
+        "decision_statement",
+        "capacity",
+        "funding_gap",
+        "target_return"
+      ],
+      "linked_red_flags": []
+    },
+    {
+      "id": "A4",
+      "group": "A",
+      "group_name": "Framing and screening",
+      "title": "Scope defined (inside and outside)",
+      "source": "Step 1",
+      "severity": "minor",
+      "weight": 1,
+      "tiers": [
+        "standard",
+        "full"
+      ],
+      "bp": "same",
+      "bp_note": null,
+      "conditional": null,
+      "artifact_dependent": false,
+      "negative_check": false,
+      "requirement": "The study states what is inside and what is outside its scope.",
+      "look_for": [],
+      "pass": "Explicit in-scope and out-of-scope statements.",
+      "partial": "Scope is implied by chapter titles but exclusions are not stated.",
+      "fail": "No statement of scope.",
+      "fix": "Add an in/out-of-scope paragraph (e.g. land purchase excluded, taxes on dividends excluded).",
+      "signals": [
+        "scope"
+      ],
+      "linked_red_flags": []
+    },
+    {
+      "id": "A5",
+      "group": "A",
+      "group_name": "Framing and screening",
+      "title": "Preliminary screen of fatal constraints",
+      "source": "Step 2",
+      "severity": "major",
+      "weight": 2,
+      "tiers": [
+        "screen",
+        "standard",
+        "full"
+      ],
+      "bp": "adapt",
+      "bp_note": "A business plan should at least state the unit-economics and licensing screens.",
+      "conditional": null,
+      "artifact_dependent": false,
+      "negative_check": false,
+      "requirement": "The document shows the early check of fatal constraints: prohibited activity, missing site or technology, impossible capacity or timeline, unavailable funding, no credible demand, unresolved licence, unit economics that cannot work.",
+      "look_for": [
+        "prohibited activity",
+        "site",
+        "technology",
+        "capacity/timeline",
+        "funding",
+        "demand",
+        "licence",
+        "unit economics"
+      ],
+      "pass": "At least 6 of the 7 constraints are explicitly checked, each with a result.",
+      "partial": "3 to 5 of the 7 are checked, or a generic 'no blockers identified' statement with partial detail.",
+      "fail": "No screening of fatal constraints.",
+      "fix": "Add a screening table: 7 constraints x result x evidence. Stop and recommend focused validation if any is fatal.",
+      "signals": [
+        "fatal_screen"
+      ],
+      "linked_red_flags": []
+    },
+    {
+      "id": "A6",
+      "group": "A",
+      "group_name": "Framing and screening",
+      "title": "Depth tier declared and honestly matched",
+      "source": "Workflow intro; Output structure; Operating rule 10",
+      "severity": "major",
+      "weight": 2,
+      "tiers": [
+        "screen",
+        "standard",
+        "full"
+      ],
+      "bp": "same",
+      "bp_note": null,
+      "conditional": null,
+      "artifact_dependent": false,
+      "negative_check": false,
+      "requirement": "The study declares its depth (screen / standard / full or equivalent) and its content meets the minimum of that tier. It must not imply that a full study replaces licensed technical, legal, tax, environmental or valuation work.",
+      "look_for": [],
+      "pass": "Depth declared and content meets that tier's minimum (see standard-checklist.md, tier packages).",
+      "partial": "Depth not declared but content clearly corresponds to one tier, OR declared depth is slightly overstated.",
+      "fail": "Depth materially overstated (e.g. 'due-diligence ready' with no registers), no discernible depth, or claims to replace licensed professional work.",
+      "fix": "State the depth tier on the cover page and either complete the missing tier components or downgrade the claim.",
+      "signals": [
+        "depth_tier"
+      ],
+      "linked_red_flags": [
+        "RF-15"
+      ]
+    },
+    {
+      "id": "B1",
+      "group": "B",
+      "group_name": "Evidence and assumptions",
+      "title": "Assumptions ledger exists",
+      "source": "Operating rule 3",
+      "severity": "critical",
+      "weight": 3,
+      "tiers": [
+        "screen",
+        "standard",
+        "full"
+      ],
+      "bp": "same",
+      "bp_note": null,
+      "conditional": null,
+      "artifact_dependent": false,
+      "negative_check": false,
+      "requirement": "A consolidated assumptions ledger/register exists, listing each material assumption with its value, unit, classification label and source or rationale. (For screen-tier documents a compact register of the key drivers is enough.)",
+      "look_for": [
+        "assumptions ledger/register/table"
+      ],
+      "pass": "Consolidated ledger covering at least 80% of material assumptions, each with value, label and source/rationale.",
+      "partial": "Assumptions are listed but scattered, without labels, or covering less than 80% of material values.",
+      "fail": "No ledger or list of assumptions.",
+      "fix": "Build the ledger before writing conclusions: one row per material value with value, unit, label, source/rationale.",
+      "signals": [
+        "ledger"
+      ],
+      "linked_red_flags": []
+    },
+    {
+      "id": "B2",
+      "group": "B",
+      "group_name": "Evidence and assumptions",
+      "title": "Six-label classification applied",
+      "source": "Operating rule 3",
+      "severity": "critical",
+      "weight": 3,
+      "tiers": [
+        "screen",
+        "standard",
+        "full"
+      ],
+      "bp": "same",
+      "bp_note": null,
+      "conditional": null,
+      "artifact_dependent": false,
+      "negative_check": false,
+      "requirement": "Every material hardcoded value is labelled user_input, primary_source, secondary_source, benchmark, assumption or calculated (or a documented equivalent mapping). For screen-tier documents labelling the 15 or so key drivers is enough.",
+      "look_for": [
+        "user_input",
+        "primary_source",
+        "secondary_source",
+        "benchmark",
+        "assumption",
+        "calculated"
+      ],
+      "pass": "At least 90% of material values carry one of the six labels (or a mapped equivalent defined in the document).",
+      "partial": "50% to 89% of material values are labelled.",
+      "fail": "Fewer than 50% labelled, or no labelling scheme.",
+      "fix": "Add a label column to the ledger and label every material value; re-label anything unsupported as 'assumption'.",
+      "signals": [
+        "label_user_input",
+        "label_primary_source",
+        "label_secondary_source",
+        "label_benchmark",
+        "label_assumption",
+        "label_calculated"
+      ],
+      "linked_red_flags": []
+    },
+    {
+      "id": "B3",
+      "group": "B",
+      "group_name": "Evidence and assumptions",
+      "title": "Labels are truthful (spot-check)",
+      "source": "Operating rule 3; Communication and safety",
+      "severity": "critical",
+      "weight": 3,
+      "tiers": [
+        "screen",
+        "standard",
+        "full"
+      ],
+      "bp": "same",
+      "bp_note": null,
+      "conditional": null,
+      "artifact_dependent": false,
+      "negative_check": false,
+      "requirement": "A sample of material numbers (at least 10; at least 5 for screen tier) is traced: each label must match the evidence (a primary_source number has a primary source, a calculated number can be re-derived, an assumption is not presented as fact). Status must agree with the number_spot_check table (computed by the scoring script).",
+      "look_for": [],
+      "pass": "At least 90% of sampled numbers are 'supported' and no decision-critical number is mislabelled or unsupported.",
+      "partial": "70% to 89% of sampled numbers are 'supported' and no decision-critical number is unsupported.",
+      "fail": "Below 70% supported, or any decision-critical number is mislabelled/unsupported.",
+      "fix": "Re-trace every flagged number to its source or relabel it as an assumption with rationale.",
+      "signals": [
+        "labels_any"
+      ],
+      "linked_red_flags": [
+        "RF-06"
+      ]
+    },
+    {
+      "id": "B4",
+      "group": "B",
+      "group_name": "Evidence and assumptions",
+      "title": "Source records complete",
+      "source": "Operating rule 4",
+      "severity": "major",
+      "weight": 2,
+      "tiers": [
+        "standard",
+        "full"
+      ],
+      "bp": "same",
+      "bp_note": null,
+      "conditional": null,
+      "artifact_dependent": false,
+      "negative_check": false,
+      "requirement": "Each source records URL, publisher, publication/as-of date, access date, unit, geography and reliability (full tier: for all sources; standard tier: for all decision-critical sources).",
+      "look_for": [],
+      "pass": "At least 90% of the relevant sources have all seven fields.",
+      "partial": "Sources list publisher + date (+ URL) but most lack access date, unit, geography or reliability.",
+      "fail": "Sources are absent, or only named without publisher/date/URL.",
+      "fix": "Create a source register with the seven fields; add reliability ratings.",
+      "signals": [
+        "source_url",
+        "source_access_date",
+        "source_published",
+        "source_reliability"
+      ],
+      "linked_red_flags": [
+        "RF-14"
+      ]
+    },
+    {
+      "id": "B5",
+      "group": "B",
+      "group_name": "Evidence and assumptions",
+      "title": "Source quality and currency flagged",
+      "source": "Operating rule 4; Communication and safety",
+      "severity": "major",
+      "weight": 2,
+      "tiers": [
+        "standard",
+        "full"
+      ],
+      "bp": "same",
+      "bp_note": null,
+      "conditional": null,
+      "artifact_dependent": false,
+      "negative_check": false,
+      "requirement": "Decision-critical evidence is current, local and primary where available; stale, undated, methodologically opaque or geographically mismatched sources are flagged rather than silently used.",
+      "look_for": [],
+      "pass": "Key sources are current (generally within 24 months for prices/market data unless justified), local, primary where available, and weaknesses are flagged.",
+      "partial": "Sources are acceptable but weaknesses are not flagged, or a few key figures use older/non-local sources without comment.",
+      "fail": "Decision-critical figures rest on stale, undated, foreign or opaque sources with no flag, or no sources at all.",
+      "fix": "Replace or flag weak sources; state why a non-local or older source is used and its effect on confidence.",
+      "signals": [
+        "source_published",
+        "source_reliability"
+      ],
+      "linked_red_flags": [
+        "RF-13"
+      ]
+    },
+    {
+      "id": "B6",
+      "group": "B",
+      "group_name": "Evidence and assumptions",
+      "title": "Decision-critical estimates cross-checked",
+      "source": "Operating rule 4; Step 3",
+      "severity": "major",
+      "weight": 2,
+      "tiers": [
+        "standard",
+        "full"
+      ],
+      "bp": "same",
+      "bp_note": null,
+      "conditional": null,
+      "artifact_dependent": false,
+      "negative_check": false,
+      "requirement": "Each decision-critical estimate (price, volume, capex, opex, demand) is supported by at least two independent sources or a triangulation, or is explicitly flagged as single-source with lower confidence.",
+      "look_for": [],
+      "pass": "All decision-critical estimates are cross-checked or explicitly flagged as single-source.",
+      "partial": "Some (but not all) decision-critical estimates are cross-checked.",
+      "fail": "No cross-checking and no single-source flagging.",
+      "fix": "Cross-check price, volume, capex and opex against a second source; otherwise flag as low-confidence.",
+      "signals": [
+        "triangulation",
+        "source_url"
+      ],
+      "linked_red_flags": [
+        "RF-14"
+      ]
+    },
+    {
+      "id": "B7",
+      "group": "B",
+      "group_name": "Evidence and assumptions",
+      "title": "Evidence cut-off date stated",
+      "source": "Communication and safety",
+      "severity": "major",
+      "weight": 2,
+      "tiers": [
+        "screen",
+        "standard",
+        "full"
+      ],
+      "bp": "same",
+      "bp_note": null,
+      "conditional": null,
+      "artifact_dependent": false,
+      "negative_check": false,
+      "requirement": "The document states the date up to which evidence was collected.",
+      "look_for": [],
+      "pass": "Explicit evidence cut-off / data-as-of date.",
+      "partial": "Only the document date is given, with no statement about evidence.",
+      "fail": "No date information at all.",
+      "fix": "Add 'Evidence cut-off: <date>' to the cover and the executive summary.",
+      "signals": [
+        "cutoff"
+      ],
+      "linked_red_flags": []
+    },
+    {
+      "id": "B8",
+      "group": "B",
+      "group_name": "Evidence and assumptions",
+      "title": "Input-gap register and status vocabulary",
+      "source": "Operating rule 2; Communication and safety",
+      "severity": "major",
+      "weight": 2,
+      "tiers": [
+        "screen",
+        "standard",
+        "full"
+      ],
+      "bp": "same",
+      "bp_note": null,
+      "conditional": null,
+      "artifact_dependent": false,
+      "negative_check": false,
+      "requirement": "Missing inputs are listed in an input-gap register, with provisional assumptions labelled; the document distinguishes 'not provided', 'not found', 'not applicable' and 'assumed'.",
+      "look_for": [],
+      "pass": "A gap register exists AND the four-way vocabulary (or documented equivalent) is used consistently.",
+      "partial": "Gaps are mentioned loosely, or the vocabulary is used inconsistently.",
+      "fail": "No gap register; unknown inputs are silently filled with numbers.",
+      "fix": "Add an input-gap register (item, impact on decision, status, who provides, due date).",
+      "signals": [
+        "gap_register",
+        "gap_vocab"
+      ],
+      "linked_red_flags": []
+    },
+    {
+      "id": "B9",
+      "group": "B",
+      "group_name": "Evidence and assumptions",
+      "title": "Evidence plan / source map across categories",
+      "source": "Step 3",
+      "severity": "minor",
+      "weight": 1,
+      "tiers": [
+        "standard",
+        "full"
+      ],
+      "bp": "same",
+      "bp_note": null,
+      "conditional": null,
+      "artifact_dependent": false,
+      "negative_check": false,
+      "requirement": "The evidence plan covers: market, customers, competitors, prices, suppliers, labour, utilities, land/rent, permits, tax, financing, technology, logistics, environment, macro variables (15 categories).",
+      "look_for": [],
+      "pass": "At least 12 of 15 categories covered or explicitly marked not applicable with a reason.",
+      "partial": "7 to 11 of 15 categories covered.",
+      "fail": "6 or fewer categories covered.",
+      "fix": "Add a source map table with one row per category and the evidence status.",
+      "signals": [
+        "source_map"
+      ],
+      "linked_red_flags": []
+    },
+    {
+      "id": "B10",
+      "group": "B",
+      "group_name": "Evidence and assumptions",
+      "title": "No fabricated or unsupported hard claims",
+      "source": "Communication and safety",
+      "severity": "critical",
+      "weight": 3,
+      "tiers": [
+        "screen",
+        "standard",
+        "full"
+      ],
+      "bp": "same",
+      "bp_note": null,
+      "conditional": null,
+      "artifact_dependent": false,
+      "negative_check": false,
+      "requirement": "Market share, supplier quotes, permits, tax rates, investor commitments and forecasts are never invented: each has a verifiable source or is explicitly labelled as an assumption.",
+      "look_for": [],
+      "pass": "Every such claim is sourced or labelled as an assumption.",
+      "partial": "One or two non-decision-critical claims lack a source or label.",
+      "fail": "Any decision-critical claim is unsupported, or three or more claims are unsupported.",
+      "fix": "Remove or relabel every unsupported claim; obtain written quotes/commitments before citing them.",
+      "signals": [
+        "commitments",
+        "quotes"
+      ],
+      "linked_red_flags": [
+        "RF-06"
+      ]
+    },
+    {
+      "id": "C1",
+      "group": "C",
+      "group_name": "Market and competition",
+      "title": "Market boundaries explicit",
+      "source": "Step 4",
+      "severity": "major",
+      "weight": 2,
+      "tiers": [
+        "standard",
+        "full"
+      ],
+      "bp": "same",
+      "bp_note": null,
+      "conditional": null,
+      "artifact_dependent": false,
+      "negative_check": false,
+      "requirement": "Market size is defined with explicit boundaries (geography, segment, unit, period). TAM/SAM/SOM are used only when each is defined.",
+      "look_for": [],
+      "pass": "Boundaries stated; any TAM/SAM/SOM terms are each defined.",
+      "partial": "Market size given without clear boundaries, or TAM/SAM/SOM used with partial definitions.",
+      "fail": "Market size asserted without definition, or TAM/SAM/SOM used loosely or circularly.",
+      "fix": "Define the market (who, where, what unit, which period) before sizing it.",
+      "signals": [
+        "tam",
+        "market_size"
+      ],
+      "linked_red_flags": []
+    },
+    {
+      "id": "C2",
+      "group": "C",
+      "group_name": "Market and competition",
+      "title": "Top-down and bottom-up triangulation",
+      "source": "Step 4",
+      "severity": "major",
+      "weight": 2,
+      "tiers": [
+        "standard",
+        "full"
+      ],
+      "bp": "same",
+      "bp_note": null,
+      "conditional": null,
+      "artifact_dependent": false,
+      "negative_check": false,
+      "requirement": "Top-down market data is triangulated with bottom-up drivers (customers x frequency x price; capacity x utilisation x tariff; transactions x take rate), and the gap is reconciled.",
+      "look_for": [],
+      "pass": "Both methods are shown and the difference is reconciled or explained.",
+      "partial": "Only one method, or both shown without reconciliation.",
+      "fail": "A headline market number only.",
+      "fix": "Add a bottom-up build from the project's own drivers and reconcile it with the top-down figure.",
+      "signals": [
+        "topdown",
+        "bottomup",
+        "triangulation"
+      ],
+      "linked_red_flags": []
+    },
+    {
+      "id": "C3",
+      "group": "C",
+      "group_name": "Market and competition",
+      "title": "Customer segmentation and willingness to pay",
+      "source": "Step 4",
+      "severity": "major",
+      "weight": 2,
+      "tiers": [
+        "standard",
+        "full"
+      ],
+      "bp": "same",
+      "bp_note": null,
+      "conditional": null,
+      "artifact_dependent": false,
+      "negative_check": false,
+      "requirement": "Customer segments are defined and willingness to pay is tested with stated evidence (survey, quotes, comparable prices, pilot) and a method/sample.",
+      "look_for": [],
+      "pass": "Segments defined AND willingness to pay evidenced with method/sample.",
+      "partial": "Segments defined but willingness to pay asserted.",
+      "fail": "No segmentation and no pricing evidence.",
+      "fix": "Run or cite price-sensitivity evidence (survey, price benchmarks, pilot) per segment.",
+      "signals": [
+        "segmentation",
+        "wtp"
+      ],
+      "linked_red_flags": []
+    },
+    {
+      "id": "C4",
+      "group": "C",
+      "group_name": "Market and competition",
+      "title": "Competitors and substitutes mapped",
+      "source": "Step 4",
+      "severity": "major",
+      "weight": 2,
+      "tiers": [
+        "standard",
+        "full"
+      ],
+      "bp": "same",
+      "bp_note": null,
+      "conditional": null,
+      "artifact_dependent": false,
+      "negative_check": false,
+      "requirement": "Direct competitors, indirect competitors and substitutes are mapped with capacity/price/position where available.",
+      "look_for": [],
+      "pass": "Named competitors (direct and indirect) with relevant attributes, plus substitutes.",
+      "partial": "Direct competitors only, or unnamed/generic competition description.",
+      "fail": "No competitor analysis.",
+      "fix": "Add a competitor table: name, offer, price, capacity, position, evidence link; add substitutes.",
+      "signals": [
+        "competitors"
+      ],
+      "linked_red_flags": []
+    },
+    {
+      "id": "C5",
+      "group": "C",
+      "group_name": "Market and competition",
+      "title": "Market share plausibility tested",
+      "source": "Step 4",
+      "severity": "major",
+      "weight": 2,
+      "tiers": [
+        "standard",
+        "full"
+      ],
+      "bp": "same",
+      "bp_note": null,
+      "conditional": null,
+      "artifact_dependent": false,
+      "negative_check": false,
+      "requirement": "The proposed market share or volume is tested against competitor capacity and local constraints, and the result is shown.",
+      "look_for": [],
+      "pass": "An explicit test of share/volume against competitor capacity or demand ceiling, with the result.",
+      "partial": "Share stated with qualitative support only.",
+      "fail": "Share asserted without test, or share exceeds the capacity-limited ceiling.",
+      "fix": "Show the arithmetic: demand ceiling, competitors' capacity, resulting attainable share.",
+      "signals": [
+        "market_share"
+      ],
+      "linked_red_flags": [
+        "RF-11"
+      ]
+    },
+    {
+      "id": "C6",
+      "group": "C",
+      "group_name": "Market and competition",
+      "title": "Seasonality and geographic differences",
+      "source": "Step 4",
+      "severity": "minor",
+      "weight": 1,
+      "tiers": [
+        "standard",
+        "full"
+      ],
+      "bp": "same",
+      "bp_note": null,
+      "conditional": null,
+      "artifact_dependent": false,
+      "negative_check": false,
+      "requirement": "Seasonality and geographic differences are addressed in the demand/revenue profile, or justified as not relevant.",
+      "look_for": [],
+      "pass": "Addressed in the revenue profile, or explicitly justified as not relevant.",
+      "partial": "Mentioned in text but not reflected in the revenue profile.",
+      "fail": "Not addressed.",
+      "fix": "Add a monthly seasonality index to the revenue build or justify its absence.",
+      "signals": [
+        "seasonality"
+      ],
+      "linked_red_flags": []
+    },
+    {
+      "id": "D1",
+      "group": "D",
+      "group_name": "Technical and operational",
+      "title": "Operating description complete",
+      "source": "Step 5",
+      "severity": "major",
+      "weight": 2,
+      "tiers": [
+        "standard",
+        "full"
+      ],
+      "bp": "same",
+      "bp_note": null,
+      "conditional": null,
+      "artifact_dependent": false,
+      "negative_check": false,
+      "requirement": "Covers site, process, capacity, technology maturity, equipment, utilities, raw materials and suppliers (8 items).",
+      "look_for": [],
+      "pass": "At least 7 of 8 items covered.",
+      "partial": "4 to 6 of 8 items covered.",
+      "fail": "3 or fewer items covered.",
+      "fix": "Complete the technical chapter; list unknown items in the gap register.",
+      "signals": [
+        "capacity",
+        "equipment",
+        "utilities_inputs"
+      ],
+      "linked_red_flags": []
+    },
+    {
+      "id": "D2",
+      "group": "D",
+      "group_name": "Technical and operational",
+      "title": "Bottleneck resource and capacity-to-output conversion",
+      "source": "Step 5",
+      "severity": "major",
+      "weight": 2,
+      "tiers": [
+        "standard",
+        "full"
+      ],
+      "bp": "same",
+      "bp_note": null,
+      "conditional": null,
+      "artifact_dependent": false,
+      "negative_check": false,
+      "requirement": "The bottleneck resource is identified and the conversion of capacity into saleable output (yield, uptime, utilisation, losses) is shown.",
+      "look_for": [],
+      "pass": "Bottleneck named AND conversion from nameplate capacity to saleable output shown numerically.",
+      "partial": "Capacity stated, conversion discussed qualitatively.",
+      "fail": "Capacity equals sales with no conversion, or no capacity analysis.",
+      "fix": "Show nameplate capacity -> effective capacity -> saleable output, and the limiting resource.",
+      "signals": [
+        "bottleneck",
+        "utilisation"
+      ],
+      "linked_red_flags": []
+    },
+    {
+      "id": "D3",
+      "group": "D",
+      "group_name": "Technical and operational",
+      "title": "Implementation schedule, ramp-up and dependencies",
+      "source": "Step 5",
+      "severity": "major",
+      "weight": 2,
+      "tiers": [
+        "standard",
+        "full"
+      ],
+      "bp": "same",
+      "bp_note": null,
+      "conditional": null,
+      "artifact_dependent": false,
+      "negative_check": false,
+      "requirement": "An implementation schedule, ramp-up path and key dependencies (critical path) are given.",
+      "look_for": [],
+      "pass": "Schedule with milestones, ramp-up path and named dependencies.",
+      "partial": "Schedule or ramp-up given, not both, or dependencies missing.",
+      "fail": "Neither schedule nor ramp-up.",
+      "fix": "Add a dated schedule, a ramp-up curve and a dependency list.",
+      "signals": [
+        "schedule",
+        "ramp"
+      ],
+      "linked_red_flags": []
+    },
+    {
+      "id": "D4",
+      "group": "D",
+      "group_name": "Technical and operational",
+      "title": "Quality, maintenance, logistics, staffing, governance",
+      "source": "Step 5",
+      "severity": "minor",
+      "weight": 1,
+      "tiers": [
+        "standard",
+        "full"
+      ],
+      "bp": "same",
+      "bp_note": null,
+      "conditional": null,
+      "artifact_dependent": false,
+      "negative_check": false,
+      "requirement": "Quality, maintenance, logistics, staffing and governance arrangements are described (5 items).",
+      "look_for": [],
+      "pass": "At least 4 of 5 items covered.",
+      "partial": "2 to 3 of 5 items covered.",
+      "fail": "0 to 1 items covered.",
+      "fix": "Add operating-model paragraphs for the missing items.",
+      "signals": [
+        "staffing",
+        "maintenance",
+        "logistics"
+      ],
+      "linked_red_flags": []
+    },
+    {
+      "id": "D5",
+      "group": "D",
+      "group_name": "Technical and operational",
+      "title": "Digital project specifics",
+      "source": "Step 5",
+      "severity": "minor",
+      "weight": 1,
+      "tiers": [
+        "standard",
+        "full"
+      ],
+      "bp": "same",
+      "bp_note": null,
+      "conditional": "Only if the project has a material digital component; otherwise mark not_applicable (reason: not_digital).",
+      "artifact_dependent": false,
+      "negative_check": false,
+      "requirement": "If the project has a digital component: architecture, development effort, hosting, security, support, data and scalability are covered.",
+      "look_for": [],
+      "pass": "At least 6 of 7 digital topics covered.",
+      "partial": "3 to 5 of 7 topics covered.",
+      "fail": "2 or fewer topics covered.",
+      "fix": "Add architecture, effort estimate, hosting/security/support costs and scalability limits.",
+      "signals": [
+        "digital"
+      ],
+      "linked_red_flags": []
+    },
+    {
+      "id": "E1",
+      "group": "E",
+      "group_name": "Legal, regulatory, environmental and social",
+      "title": "Regulatory inventory with status",
+      "source": "Step 6",
+      "severity": "major",
+      "weight": 2,
+      "tiers": [
+        "standard",
+        "full"
+      ],
+      "bp": "same",
+      "bp_note": null,
+      "conditional": null,
+      "artifact_dependent": false,
+      "negative_check": false,
+      "requirement": "Licences, permits, zoning, standards, labour rules, tax registrations, data/privacy duties, IP and procurement constraints (9 items) are listed with authority and status (obtained / pending / not started).",
+      "look_for": [],
+      "pass": "At least 7 of 9 items covered (or marked not applicable with a reason), with status.",
+      "partial": "4 to 6 of 9 items covered, or covered without status.",
+      "fail": "3 or fewer items covered.",
+      "fix": "Build a permit/licence register: item, authority, status, lead time, cost, owner.",
+      "signals": [
+        "regulatory"
+      ],
+      "linked_red_flags": []
+    },
+    {
+      "id": "E2",
+      "group": "E",
+      "group_name": "Legal, regulatory, environmental and social",
+      "title": "Environmental, safety and social feasibility",
+      "source": "Step 6",
+      "severity": "major",
+      "weight": 2,
+      "tiers": [
+        "standard",
+        "full"
+      ],
+      "bp": "same",
+      "bp_note": null,
+      "conditional": null,
+      "artifact_dependent": false,
+      "negative_check": false,
+      "requirement": "Covers environmental approvals, waste/emissions, health and safety, community effects, inclusion and climate exposure (6 items).",
+      "look_for": [],
+      "pass": "At least 5 of 6 items covered.",
+      "partial": "3 to 4 of 6 items covered.",
+      "fail": "2 or fewer items covered.",
+      "fix": "Add an environmental and social section; if an item is not relevant say why.",
+      "signals": [
+        "environment"
+      ],
+      "linked_red_flags": []
+    },
+    {
+      "id": "E3",
+      "group": "E",
+      "group_name": "Legal, regulatory, environmental and social",
+      "title": "No unsupported compliance claims",
+      "source": "Step 6; Communication and safety",
+      "severity": "critical",
+      "weight": 3,
+      "tiers": [
+        "screen",
+        "standard",
+        "full"
+      ],
+      "bp": "same",
+      "bp_note": null,
+      "conditional": null,
+      "artifact_dependent": false,
+      "negative_check": true,
+      "requirement": "The document does not claim compliance or permit status without a source or professional confirmation; unknowns are marked pending or assumed.",
+      "look_for": [],
+      "pass": "Every compliance/permit statement is sourced, confirmed or marked pending/assumed.",
+      "partial": "One or two non-critical statements lack support.",
+      "fail": "Blanket or decision-critical compliance claims with no support (e.g. 'all permits secured').",
+      "fix": "Rewrite each claim with its source or change to 'pending / to be confirmed by qualified local review'.",
+      "signals": [
+        "compliance_claims"
+      ],
+      "linked_red_flags": [
+        "RF-08"
+      ]
+    },
+    {
+      "id": "E4",
+      "group": "E",
+      "group_name": "Legal, regulatory, environmental and social",
+      "title": "Obligations converted into cost, timeline or risk",
+      "source": "Step 6",
+      "severity": "major",
+      "weight": 2,
+      "tiers": [
+        "standard",
+        "full"
+      ],
+      "bp": "same",
+      "bp_note": null,
+      "conditional": null,
+      "artifact_dependent": false,
+      "negative_check": false,
+      "requirement": "Legal, regulatory and environmental obligations are converted into cost lines, schedule items, dependencies or risk-register entries.",
+      "look_for": [],
+      "pass": "At least 80% of identified obligations are traceable to a cost, timeline, dependency or risk entry.",
+      "partial": "40% to 79% traceable.",
+      "fail": "Fewer than 40% traceable.",
+      "fix": "Map each obligation to a model line, schedule milestone or risk entry.",
+      "signals": [
+        "regulatory",
+        "risk_register"
+      ],
+      "linked_red_flags": []
+    },
+    {
+      "id": "F1",
+      "group": "F",
+      "group_name": "Financial model",
+      "title": "Nominal vs real basis and inflation",
+      "source": "Operating rule 5",
+      "severity": "critical",
+      "weight": 3,
+      "tiers": [
+        "standard",
+        "full"
+      ],
+      "bp": "same",
+      "bp_note": null,
+      "conditional": null,
+      "artifact_dependent": false,
+      "negative_check": false,
+      "requirement": "The document states whether cash flows are nominal or real, whether the discount rate is nominal or real (consistent with the cash flows), and the inflation assumption(s).",
+      "look_for": [],
+      "pass": "Basis of cash flows AND discount rate stated, consistent, with inflation assumption(s) stated.",
+      "partial": "Basis stated for only one, or inflation not stated.",
+      "fail": "Basis unstated or nominal and real are mixed.",
+      "fix": "State nominal/real for flows and rate; align them; state inflation by cost/revenue line if different.",
+      "signals": [
+        "nominal_real",
+        "inflation"
+      ],
+      "linked_red_flags": [
+        "RF-07"
+      ]
+    },
+    {
+      "id": "F2",
+      "group": "F",
+      "group_name": "Financial model",
+      "title": "Explicit tax, VAT, FX, financing, depreciation, working-capital treatment",
+      "source": "Operating rule 5",
+      "severity": "major",
+      "weight": 2,
+      "tiers": [
+        "standard",
+        "full"
+      ],
+      "bp": "same",
+      "bp_note": null,
+      "conditional": null,
+      "artifact_dependent": false,
+      "negative_check": false,
+      "requirement": "Six treatments are explicit: income tax, VAT/sales tax, exchange rate, financing, depreciation, working capital.",
+      "look_for": [],
+      "pass": "All six stated (or not applicable with a reason).",
+      "partial": "3 to 5 of 6 stated.",
+      "fail": "2 or fewer stated.",
+      "fix": "Add a 'financial conventions' section covering the six treatments.",
+      "signals": [
+        "tax",
+        "vat",
+        "fx",
+        "financing",
+        "depreciation",
+        "working_capital"
+      ],
+      "linked_red_flags": []
+    },
+    {
+      "id": "F3",
+      "group": "F",
+      "group_name": "Financial model",
+      "title": "Time granularity (monthly build/ramp, annual after)",
+      "source": "Step 7",
+      "severity": "major",
+      "weight": 2,
+      "tiers": [
+        "standard",
+        "full"
+      ],
+      "bp": "same",
+      "bp_note": null,
+      "conditional": null,
+      "artifact_dependent": true,
+      "negative_check": false,
+      "requirement": "A monthly model is used for build and ramp-up with annual summaries for the remainder of the horizon (quarterly acceptable only for short ramp-ups and when stated).",
+      "look_for": [],
+      "pass": "Monthly build/ramp-up and annual summary thereafter (full tier: monthly is mandatory).",
+      "partial": "Quarterly granularity, or annual-only where the build/ramp-up is 12 months or less and this is stated.",
+      "fail": "Annual-only with build/ramp longer than 12 months, or no period structure.",
+      "fix": "Rebuild the first 12-36 months monthly; keep annual summaries for later years.",
+      "signals": [
+        "monthly"
+      ],
+      "linked_red_flags": []
+    },
+    {
+      "id": "F4",
+      "group": "F",
+      "group_name": "Financial model",
+      "title": "Sources and uses, startup costs, contingency, funding gap",
+      "source": "Step 7",
+      "severity": "critical",
+      "weight": 3,
+      "tiers": [
+        "standard",
+        "full"
+      ],
+      "bp": "same",
+      "bp_note": null,
+      "conditional": null,
+      "artifact_dependent": true,
+      "negative_check": false,
+      "requirement": "A balanced sources-and-uses table, itemised startup costs, a contingency with its basis, and the funding gap are present.",
+      "look_for": [],
+      "pass": "All four elements present and sources equal uses.",
+      "partial": "Two or three elements present.",
+      "fail": "One or no elements, or sources do not equal uses.",
+      "fix": "Build sources and uses (they must balance), itemise capex and pre-opening costs, state contingency % and basis, state the funding gap.",
+      "signals": [
+        "sources_uses",
+        "contingency",
+        "funding_gap"
+      ],
+      "linked_red_flags": [
+        "RF-03"
+      ]
+    },
+    {
+      "id": "F5",
+      "group": "F",
+      "group_name": "Financial model",
+      "title": "Revenue build: drivers, ramp-up, seasonality, collection timing",
+      "source": "Step 7",
+      "severity": "major",
+      "weight": 2,
+      "tiers": [
+        "standard",
+        "full"
+      ],
+      "bp": "same",
+      "bp_note": null,
+      "conditional": null,
+      "artifact_dependent": true,
+      "negative_check": false,
+      "requirement": "Revenue is built from drivers (volume x price), with ramp-up, seasonality and collection timing.",
+      "look_for": [],
+      "pass": "All four elements present (seasonality may be n/a with reason).",
+      "partial": "Two or three elements present.",
+      "fail": "One or none (e.g. revenue entered as a lump growth %).",
+      "fix": "Rebuild revenue from volume x price drivers with a ramp and collection terms.",
+      "signals": [
+        "revenue_drivers",
+        "ramp",
+        "seasonality",
+        "collection"
+      ],
+      "linked_red_flags": []
+    },
+    {
+      "id": "F6",
+      "group": "F",
+      "group_name": "Financial model",
+      "title": "Cost build: variable/fixed, staffing, maintenance, marketing, insurance",
+      "source": "Step 7",
+      "severity": "major",
+      "weight": 2,
+      "tiers": [
+        "standard",
+        "full"
+      ],
+      "bp": "same",
+      "bp_note": null,
+      "conditional": null,
+      "artifact_dependent": true,
+      "negative_check": false,
+      "requirement": "Costs are split into variable and fixed and cover staffing, maintenance, marketing and insurance.",
+      "look_for": [],
+      "pass": "At least 4 of 5 elements explicit, including the variable/fixed split.",
+      "partial": "2 to 3 of 5 elements.",
+      "fail": "1 or none.",
+      "fix": "Split costs into variable/fixed and add the missing lines.",
+      "signals": [
+        "variable_fixed",
+        "staffing",
+        "maintenance",
+        "marketing",
+        "insurance"
+      ],
+      "linked_red_flags": []
+    },
+    {
+      "id": "F7",
+      "group": "F",
+      "group_name": "Financial model",
+      "title": "Taxes, working capital, replacement capex, closure/terminal costs modelled",
+      "source": "Step 7",
+      "severity": "major",
+      "weight": 2,
+      "tiers": [
+        "standard",
+        "full"
+      ],
+      "bp": "same",
+      "bp_note": null,
+      "conditional": null,
+      "artifact_dependent": true,
+      "negative_check": false,
+      "requirement": "Taxes, working capital, replacement capex and closure/terminal costs are modelled.",
+      "look_for": [],
+      "pass": "All four modelled (or not applicable with a reason).",
+      "partial": "2 to 3 of 4 modelled.",
+      "fail": "1 or none.",
+      "fix": "Add the missing lines to the cash flow.",
+      "signals": [
+        "tax",
+        "working_capital",
+        "replacement_capex",
+        "terminal"
+      ],
+      "linked_red_flags": []
+    },
+    {
+      "id": "F8",
+      "group": "F",
+      "group_name": "Financial model",
+      "title": "Statements and schedules",
+      "source": "Step 7",
+      "severity": "critical",
+      "weight": 3,
+      "tiers": [
+        "standard",
+        "full"
+      ],
+      "bp": "same",
+      "bp_note": null,
+      "conditional": null,
+      "artifact_dependent": true,
+      "negative_check": false,
+      "requirement": "Income statement, cash-flow statement and (if there is debt) a debt schedule are presented.",
+      "look_for": [],
+      "pass": "All applicable statements/schedules presented by period.",
+      "partial": "Cash flow only, or income statement + cash flow with debt present but no debt schedule.",
+      "fail": "No period-by-period cash-flow projection.",
+      "fix": "Add the missing statements; tie them together (see F12).",
+      "signals": [
+        "income_statement",
+        "cash_flow_statement",
+        "debt_schedule"
+      ],
+      "linked_red_flags": []
+    },
+    {
+      "id": "F9",
+      "group": "F",
+      "group_name": "Financial model",
+      "title": "Metric set reported",
+      "source": "Step 7",
+      "severity": "major",
+      "weight": 2,
+      "tiers": [
+        "standard",
+        "full"
+      ],
+      "bp": "same",
+      "bp_note": null,
+      "conditional": null,
+      "artifact_dependent": false,
+      "negative_check": false,
+      "requirement": "Reports NPV, IRR, payback, margins, break-even volume/value, runway/minimum cash and DSCR (if debt); MIRR where a single rate is needed or IRR is unreliable.",
+      "look_for": [],
+      "pass": "At least 6 of the 7 metrics reported (DSCR n/a without debt).",
+      "partial": "3 to 5 of 7 reported.",
+      "fail": "2 or fewer, or IRR alone.",
+      "fix": "Add the missing metrics from the cash-flow series.",
+      "signals": [
+        "npv",
+        "irr",
+        "payback",
+        "margin",
+        "breakeven",
+        "min_cash",
+        "dscr",
+        "mirr"
+      ],
+      "linked_red_flags": []
+    },
+    {
+      "id": "F10",
+      "group": "F",
+      "group_name": "Financial model",
+      "title": "Discount rate documented and period-consistent",
+      "source": "Step 7",
+      "severity": "critical",
+      "weight": 3,
+      "tiers": [
+        "standard",
+        "full"
+      ],
+      "bp": "same",
+      "bp_note": null,
+      "conditional": null,
+      "artifact_dependent": false,
+      "negative_check": false,
+      "requirement": "The discount rate value, its basis (effective per period / effective annual / nominal annual), its derivation (WACC/hurdle) and its conversion to the cash-flow period are documented, with the annual equivalent reported.",
+      "look_for": [],
+      "pass": "All four elements documented and consistent with cash-flow frequency (recalc shows no rate-basis mismatch).",
+      "partial": "Rate and derivation documented, conversion/basis not shown, no mismatch detected.",
+      "fail": "Rate undocumented, or recalculation shows an annual rate applied to sub-annual flows (or other basis mismatch).",
+      "fix": "Document rate, basis, derivation and conversion (e.g. (1+r)^(1/12)-1 for monthly flows); report the annual equivalent.",
+      "signals": [
+        "discount_rate",
+        "discount_basis"
+      ],
+      "linked_red_flags": [
+        "RF-05"
+      ]
+    },
+    {
+      "id": "F11",
+      "group": "F",
+      "group_name": "Financial model",
+      "title": "IRR and break-even handled correctly",
+      "source": "Step 7",
+      "severity": "major",
+      "weight": 2,
+      "tiers": [
+        "standard",
+        "full"
+      ],
+      "bp": "same",
+      "bp_note": null,
+      "conditional": null,
+      "artifact_dependent": true,
+      "negative_check": false,
+      "requirement": "Where IRR is null or non-unique (multiple sign changes) it is explained and NPV/MIRR/thresholds are used instead. Break-even is stated with contribution per unit, or the reason it cannot exist (zero/negative contribution) is stated.",
+      "look_for": [],
+      "pass": "IRR caveats stated where cash flows have more than one sign change; break-even consistent with unit contribution.",
+      "partial": "Minor omissions (e.g. caveat missing but IRR is unique; break-even without contribution shown).",
+      "fail": "A single IRR is reported for cash flows with multiple sign changes with no caveat, or a break-even is reported where contribution is <= 0.",
+      "fix": "Use the recalc script's IRR roots; add caveats; report break-even with contribution per unit.",
+      "signals": [
+        "irr",
+        "breakeven"
+      ],
+      "linked_red_flags": []
+    },
+    {
+      "id": "F12",
+      "group": "F",
+      "group_name": "Financial model",
+      "title": "Model reconciliation",
+      "source": "Operating rule 8",
+      "severity": "critical",
+      "weight": 3,
+      "tiers": [
+        "standard",
+        "full"
+      ],
+      "bp": "same",
+      "bp_note": null,
+      "conditional": null,
+      "artifact_dependent": true,
+      "negative_check": false,
+      "requirement": "Sources equal uses; opening cash + net flow = closing cash in every period; working-capital movements, debt interest/principal and taxes tie across statements; a balance sheet (if presented) balances.",
+      "look_for": [],
+      "pass": "All testable tie-outs pass (recalc script or direct inspection) and no contradiction is found.",
+      "partial": "Some tie-outs could be tested and pass, the rest cannot be tested from the material provided (and this is stated).",
+      "fail": "Any contradiction is found, or a document that presents statements gives no tie-out possibility at all.",
+      "fix": "Fix the break; add a reconciliation checks sheet that is zero when the model is correct.",
+      "signals": [
+        "sources_uses",
+        "cash_flow_statement"
+      ],
+      "linked_red_flags": [
+        "RF-03"
+      ]
+    },
+    {
+      "id": "F13",
+      "group": "F",
+      "group_name": "Financial model",
+      "title": "Independent recalculation of headline metrics",
+      "source": "Operating rule 8; Step 7",
+      "severity": "critical",
+      "weight": 3,
+      "tiers": [
+        "standard",
+        "full"
+      ],
+      "bp": "same",
+      "bp_note": null,
+      "conditional": null,
+      "artifact_dependent": true,
+      "negative_check": false,
+      "requirement": "NPV, IRR/MIRR, payback and break-even are recomputed from the cash flows in the document (scripts/financial_recalc.py) and match the reported values within tolerance (NPV +/-1% relative, IRR +/-0.1 percentage point, payback +/-0.1 period).",
+      "look_for": [],
+      "pass": "All recomputable headline metrics are within tolerance.",
+      "partial": "Some metrics recomputed and within tolerance; others cannot be recomputed from the material shown (stated).",
+      "fail": "Any metric outside tolerance, or the document claims NPV/IRR but gives no cash flows by period to verify them.",
+      "fix": "Publish the period-by-period cash flows; correct the metrics or the cash flows.",
+      "signals": [
+        "npv",
+        "irr",
+        "cash_flow_statement"
+      ],
+      "linked_red_flags": [
+        "RF-04"
+      ]
+    },
+    {
+      "id": "F14",
+      "group": "F",
+      "group_name": "Financial model",
+      "title": "Financial vs economic/social lens separated",
+      "source": "Operating rule 6",
+      "severity": "minor",
+      "weight": 1,
+      "tiers": [
+        "standard",
+        "full"
+      ],
+      "bp": "adapt",
+      "bp_note": null,
+      "conditional": "Only if the document claims economic/social benefits or is a public-interest project; otherwise mark not_applicable (reason: no_social_claims).",
+      "artifact_dependent": false,
+      "negative_check": false,
+      "requirement": "If the document claims economic or social benefits (jobs, externalities, shadow prices, distributional effects) these are kept separate from financial cash flows, with adjustments (taxes, transfers, shadow prices) stated.",
+      "look_for": [],
+      "pass": "Economic/social analysis is separate from the financial analysis, with adjustments shown.",
+      "partial": "Benefits are quantified but mixed into financial cash flows or adjustments not shown.",
+      "fail": "Economic/social benefits are asserted and counted in project returns without separation.",
+      "fix": "Create a separate economic analysis with explicit adjustments.",
+      "signals": [
+        "economic_social"
+      ],
+      "linked_red_flags": []
+    },
+    {
+      "id": "F15",
+      "group": "F",
+      "group_name": "Financial model",
+      "title": "Model warnings and limitations surfaced",
+      "source": "Step 7",
+      "severity": "major",
+      "weight": 2,
+      "tiers": [
+        "standard",
+        "full"
+      ],
+      "bp": "same",
+      "bp_note": null,
+      "conditional": null,
+      "artifact_dependent": true,
+      "negative_check": false,
+      "requirement": "Warnings and limitations produced by the model (non-unique IRR, negative cash months, covenant/DSCR breaches, rate conversions) are surfaced in the deliverable and addressed.",
+      "look_for": [],
+      "pass": "Warnings/limitations are listed and each is addressed (e.g. negative cash months funded).",
+      "partial": "Some are surfaced; others visible in the numbers but not flagged.",
+      "fail": "Visible issues (negative cash, DSCR < 1, multiple IRR roots) are not flagged anywhere.",
+      "fix": "Add a 'model checks and warnings' section.",
+      "signals": [
+        "min_cash",
+        "dscr"
+      ],
+      "linked_red_flags": []
+    },
+    {
+      "id": "F16",
+      "group": "F",
+      "group_name": "Financial model",
+      "title": "Terminal value and horizon treatment",
+      "source": "Step 7; Operating rule 5",
+      "severity": "major",
+      "weight": 2,
+      "tiers": [
+        "standard",
+        "full"
+      ],
+      "bp": "same",
+      "bp_note": null,
+      "conditional": null,
+      "artifact_dependent": false,
+      "negative_check": false,
+      "requirement": "The treatment of terminal/residual value (none, exit multiple, perpetuity, closure costs) is explicit and justified, and the share of NPV that comes from the terminal value is disclosed.",
+      "look_for": [],
+      "pass": "Approach explicit, justified, and terminal share of NPV disclosed.",
+      "partial": "Approach explicit but not justified, or share not disclosed.",
+      "fail": "Unstated, or NPV is positive only because of an undisclosed terminal value.",
+      "fix": "State the approach and show NPV with and without terminal value.",
+      "signals": [
+        "terminal"
+      ],
+      "linked_red_flags": [
+        "RF-09"
+      ]
+    },
+    {
+      "id": "G1",
+      "group": "G",
+      "group_name": "Scenarios and risk",
+      "title": "Conservative, base and upside cases quantified",
+      "source": "Operating rule 7; Step 8",
+      "severity": "critical",
+      "weight": 3,
+      "tiers": [
+        "standard",
+        "full"
+      ],
+      "bp": "same",
+      "bp_note": null,
+      "conditional": null,
+      "artifact_dependent": false,
+      "negative_check": false,
+      "requirement": "Three cases are produced (conservative, base, upside) with quantified outputs for each (NPV, IRR/MIRR, payback, minimum cash).",
+      "look_for": [],
+      "pass": "Three cases each with quantified outputs.",
+      "partial": "Two cases, or three cases with outputs for only some.",
+      "fail": "A single forecast.",
+      "fix": "Build the three cases from written narratives and report the same KPIs for each.",
+      "signals": [
+        "scenario_conservative",
+        "scenario_base",
+        "scenario_upside"
+      ],
+      "linked_red_flags": [
+        "RF-02"
+      ]
+    },
+    {
+      "id": "G2",
+      "group": "G",
+      "group_name": "Scenarios and risk",
+      "title": "Scenario narratives and consistent assumption changes",
+      "source": "Step 8",
+      "severity": "major",
+      "weight": 2,
+      "tiers": [
+        "standard",
+        "full"
+      ],
+      "bp": "same",
+      "bp_note": null,
+      "conditional": null,
+      "artifact_dependent": false,
+      "negative_check": false,
+      "requirement": "Each scenario has a written narrative, and linked assumptions move together consistently (e.g. lower volume with higher unit cost).",
+      "look_for": [],
+      "pass": "Narratives defined for each case and linked drivers move coherently.",
+      "partial": "Narratives given but drivers changed inconsistently or only partly.",
+      "fail": "No narratives; scenarios are arbitrary +/- percentages.",
+      "fix": "Write a narrative per case first, then derive the driver changes from it.",
+      "signals": [
+        "scenario_narrative"
+      ],
+      "linked_red_flags": []
+    },
+    {
+      "id": "G3",
+      "group": "G",
+      "group_name": "Scenarios and risk",
+      "title": "Sensitivity variable coverage",
+      "source": "Step 8",
+      "severity": "major",
+      "weight": 2,
+      "tiers": [
+        "standard",
+        "full"
+      ],
+      "bp": "same",
+      "bp_note": null,
+      "conditional": null,
+      "artifact_dependent": false,
+      "negative_check": false,
+      "requirement": "Sensitivities cover (where relevant): price, volume/utilisation, variable cost, fixed cost, capex, launch delay, working capital, exchange rate, inflation, tax, interest rate, exit/terminal value (12 variables).",
+      "look_for": [],
+      "pass": "At least 10 of the applicable 12 variables tested.",
+      "partial": "6 to 9 variables tested.",
+      "fail": "5 or fewer variables tested, or no sensitivity analysis.",
+      "fix": "Add the missing variables to the sensitivity table.",
+      "signals": [
+        "sensitivity"
+      ],
+      "linked_red_flags": []
+    },
+    {
+      "id": "G4",
+      "group": "G",
+      "group_name": "Scenarios and risk",
+      "title": "One-way sensitivities and break-even thresholds",
+      "source": "Step 8; Step 10",
+      "severity": "major",
+      "weight": 2,
+      "tiers": [
+        "standard",
+        "full"
+      ],
+      "bp": "same",
+      "bp_note": null,
+      "conditional": null,
+      "artifact_dependent": false,
+      "negative_check": false,
+      "requirement": "One-way sensitivity results are shown (table or tornado). At full tier, break-even thresholds (the value at which NPV = 0) are stated for key drivers.",
+      "look_for": [],
+      "pass": "One-way results shown; at full tier thresholds also stated.",
+      "partial": "Results shown but thresholds missing at full tier, or only some drivers shown.",
+      "fail": "No one-way sensitivity results.",
+      "fix": "Add a one-way table and the NPV = 0 threshold for price, volume and cost.",
+      "signals": [
+        "sensitivity",
+        "threshold"
+      ],
+      "linked_red_flags": []
+    },
+    {
+      "id": "G5",
+      "group": "G",
+      "group_name": "Scenarios and risk",
+      "title": "Risk register fields complete",
+      "source": "Step 8",
+      "severity": "major",
+      "weight": 2,
+      "tiers": [
+        "standard",
+        "full"
+      ],
+      "bp": "same",
+      "bp_note": null,
+      "conditional": null,
+      "artifact_dependent": false,
+      "negative_check": false,
+      "requirement": "The risk register records for each material risk: probability, impact, early warning, owner, mitigation, residual risk and trigger (7 fields).",
+      "look_for": [],
+      "pass": "At least 90% of listed risks carry all seven fields.",
+      "partial": "A register exists with at least four of the seven fields.",
+      "fail": "No register, or a bare list of risks without probability/impact.",
+      "fix": "Rebuild the register with the seven fields.",
+      "signals": [
+        "risk_register"
+      ],
+      "linked_red_flags": []
+    },
+    {
+      "id": "H1",
+      "group": "H",
+      "group_name": "Alternatives",
+      "title": "Alternatives compared on a common basis",
+      "source": "Step 9",
+      "severity": "major",
+      "weight": 2,
+      "tiers": [
+        "full"
+      ],
+      "bp": "not_required",
+      "bp_note": null,
+      "conditional": null,
+      "artifact_dependent": false,
+      "negative_check": false,
+      "requirement": "Alternatives (locations, sizes, technologies, business models, financing structures and the do-nothing option) are compared on the same horizon, cash-flow definition and discount rate, with quantitative and qualitative criteria and explained trade-offs (not just highest IRR).",
+      "look_for": [],
+      "pass": "At least two alternatives plus do-nothing, same basis, both criteria types, trade-offs explained.",
+      "partial": "Alternatives listed but not compared quantitatively, or compared on inconsistent bases.",
+      "fail": "No alternatives, or ranking by IRR alone.",
+      "fix": "Add a comparison table on a common basis and discuss trade-offs.",
+      "signals": [
+        "alternatives"
+      ],
+      "linked_red_flags": []
+    },
+    {
+      "id": "I1",
+      "group": "I",
+      "group_name": "Decision and next steps",
+      "title": "Recommendation uses a permitted label",
+      "source": "Operating rule 9; Step 10",
+      "severity": "critical",
+      "weight": 3,
+      "tiers": [
+        "screen",
+        "standard",
+        "full"
+      ],
+      "bp": "adapt",
+      "bp_note": "A business plan should still state the go/no-go posture and conditions for the funding or launch decision.",
+      "conditional": null,
+      "artifact_dependent": false,
+      "negative_check": false,
+      "requirement": "The recommendation is one of: proceed, proceed subject to conditions, revise and re-test, pilot, do not proceed.",
+      "look_for": [],
+      "pass": "One of the five labels is stated explicitly.",
+      "partial": "A clear recommendation in other words that maps unambiguously to one of the five.",
+      "fail": "No recommendation, 'feasible/not feasible' without conditions, or contradictory recommendations.",
+      "fix": "State one of the five labels and the conditions attached.",
+      "signals": [
+        "rec_label",
+        "rec_other"
+      ],
+      "linked_red_flags": []
+    },
+    {
+      "id": "I2",
+      "group": "I",
+      "group_name": "Decision and next steps",
+      "title": "Thresholds and conditions that would change the decision",
+      "source": "Operating rule 9; Step 10",
+      "severity": "critical",
+      "weight": 3,
+      "tiers": [
+        "screen",
+        "standard",
+        "full"
+      ],
+      "bp": "same",
+      "bp_note": null,
+      "conditional": null,
+      "artifact_dependent": false,
+      "negative_check": false,
+      "requirement": "Quantified thresholds and conditions that would change the decision are stated (e.g. minimum price, minimum utilisation, maximum capex, financing terms).",
+      "look_for": [],
+      "pass": "At least three quantified thresholds plus conditions.",
+      "partial": "Conditions given qualitatively, or fewer than three thresholds.",
+      "fail": "None.",
+      "fix": "Add the decision thresholds table (driver, base value, NPV = 0 value, action).",
+      "signals": [
+        "threshold",
+        "conditions"
+      ],
+      "linked_red_flags": []
+    },
+    {
+      "id": "I3",
+      "group": "I",
+      "group_name": "Decision and next steps",
+      "title": "Recommendation consistent with the evidence and the model",
+      "source": "Operating rule 9; Step 10",
+      "severity": "critical",
+      "weight": 3,
+      "tiers": [
+        "screen",
+        "standard",
+        "full"
+      ],
+      "bp": "same",
+      "bp_note": null,
+      "conditional": null,
+      "artifact_dependent": false,
+      "negative_check": false,
+      "requirement": "The recommendation follows from the model results and evidence (e.g. not 'proceed' when the base-case NPV is negative without explanation).",
+      "look_for": [],
+      "pass": "Recommendation follows from the shown outputs and evidence.",
+      "partial": "A minor inconsistency that is explained in the text.",
+      "fail": "The recommendation contradicts the model results or evidence.",
+      "fix": "Align the recommendation with the numbers or explain precisely why not.",
+      "signals": [
+        "rec_label",
+        "npv"
+      ],
+      "linked_red_flags": [
+        "RF-10",
+        "RF-01"
+      ]
+    },
+    {
+      "id": "I4",
+      "group": "I",
+      "group_name": "Decision and next steps",
+      "title": "Conditions precedent, validation, approvals, funding milestones",
+      "source": "Step 10",
+      "severity": "major",
+      "weight": 2,
+      "tiers": [
+        "standard",
+        "full"
+      ],
+      "bp": "same",
+      "bp_note": null,
+      "conditional": null,
+      "artifact_dependent": false,
+      "negative_check": false,
+      "requirement": "Conditions precedent, validation experiments, required approvals and funding milestones are listed.",
+      "look_for": [],
+      "pass": "All four listed.",
+      "partial": "Two or three listed.",
+      "fail": "One or none.",
+      "fix": "Add the four lists with owners and dates.",
+      "signals": [
+        "conditions",
+        "validation"
+      ],
+      "linked_red_flags": []
+    },
+    {
+      "id": "I5",
+      "group": "I",
+      "group_name": "Decision and next steps",
+      "title": "30/60/90-day action plan",
+      "source": "Step 10",
+      "severity": "major",
+      "weight": 2,
+      "tiers": [
+        "standard",
+        "full"
+      ],
+      "bp": "same",
+      "bp_note": null,
+      "conditional": null,
+      "artifact_dependent": false,
+      "negative_check": false,
+      "requirement": "A 30/60/90-day plan with owners and actions is given.",
+      "look_for": [],
+      "pass": "Actions in all three horizons, with owners.",
+      "partial": "Generic next steps, or only one or two horizons.",
+      "fail": "None.",
+      "fix": "Add a 30/60/90-day plan with owners.",
+      "signals": [
+        "action_plan"
+      ],
+      "linked_red_flags": []
+    },
+    {
+      "id": "I6",
+      "group": "I",
+      "group_name": "Decision and next steps",
+      "title": "Re-run triggers specified",
+      "source": "Step 10",
+      "severity": "minor",
+      "weight": 1,
+      "tiers": [
+        "standard",
+        "full"
+      ],
+      "bp": "same",
+      "bp_note": null,
+      "conditional": null,
+      "artifact_dependent": false,
+      "negative_check": false,
+      "requirement": "The document states what must be re-run when new evidence arrives.",
+      "look_for": [],
+      "pass": "Explicit triggers mapped to the parts of the analysis to re-run.",
+      "partial": "Generic 'update when new information is available'.",
+      "fail": "None.",
+      "fix": "Add a table: evidence event -> part of the model to re-run.",
+      "signals": [
+        "rerun"
+      ],
+      "linked_red_flags": []
+    },
+    {
+      "id": "J1",
+      "group": "J",
+      "group_name": "Output structure and communication",
+      "title": "Decision-oriented executive summary with KPI table",
+      "source": "Required output structure",
+      "severity": "major",
+      "weight": 2,
+      "tiers": [
+        "standard",
+        "full"
+      ],
+      "bp": "same",
+      "bp_note": null,
+      "conditional": null,
+      "artifact_dependent": false,
+      "negative_check": false,
+      "requirement": "The executive summary is decision-oriented and includes a compact KPI table.",
+      "look_for": [],
+      "pass": "Summary states the recommendation and contains a KPI table (e.g. NPV, IRR, payback, funding need, minimum cash, key margin).",
+      "partial": "Summary without KPI table, or KPI table without a decision statement.",
+      "fail": "No executive summary.",
+      "fix": "Rewrite the summary around the decision and add the KPI table.",
+      "signals": [
+        "exec_summary",
+        "kpi_table"
+      ],
+      "linked_red_flags": []
+    },
+    {
+      "id": "J2",
+      "group": "J",
+      "group_name": "Output structure and communication",
+      "title": "Appendix coverage",
+      "source": "Required output structure",
+      "severity": "major",
+      "weight": 2,
+      "tiers": [
+        "standard",
+        "full"
+      ],
+      "bp": "same",
+      "bp_note": null,
+      "conditional": null,
+      "artifact_dependent": false,
+      "negative_check": false,
+      "requirement": "Detailed assumptions, monthly model outputs, sources, calculations, risks and sensitivity tables are in appendices (6 items).",
+      "look_for": [],
+      "pass": "At least 5 of 6 present.",
+      "partial": "3 to 4 of 6 present.",
+      "fail": "2 or fewer present.",
+      "fix": "Move detail into appendices and add the missing ones.",
+      "signals": [
+        "appendix"
+      ],
+      "linked_red_flags": []
+    },
+    {
+      "id": "J3",
+      "group": "J",
+      "group_name": "Output structure and communication",
+      "title": "Full-tier package complete",
+      "source": "Required output structure (full)",
+      "severity": "critical",
+      "weight": 3,
+      "tiers": [
+        "full"
+      ],
+      "bp": "same",
+      "bp_note": null,
+      "conditional": null,
+      "artifact_dependent": false,
+      "negative_check": false,
+      "requirement": "Full tier requires: source and assumption registers, monthly ramp-up, reconciled statements/schedules, alternative comparison, sensitivity thresholds, professional-review dependencies (6 items).",
+      "look_for": [],
+      "pass": "All six present.",
+      "partial": "Four or five present.",
+      "fail": "Three or fewer present.",
+      "fix": "Complete the missing components or downgrade the claimed tier.",
+      "signals": [
+        "ledger",
+        "monthly",
+        "alternatives",
+        "threshold",
+        "review_note"
+      ],
+      "linked_red_flags": []
+    },
+    {
+      "id": "J4",
+      "group": "J",
+      "group_name": "Output structure and communication",
+      "title": "Screen-tier package complete",
+      "source": "Required output structure (screen)",
+      "severity": "major",
+      "weight": 2,
+      "tiers": [
+        "screen"
+      ],
+      "bp": "same",
+      "bp_note": null,
+      "conditional": null,
+      "artifact_dependent": false,
+      "negative_check": false,
+      "requirement": "Screen tier requires: decision card, fatal constraints, provisional unit economics, evidence gaps, cheapest next tests (5 items).",
+      "look_for": [],
+      "pass": "All five present.",
+      "partial": "Three or four present.",
+      "fail": "Two or fewer present.",
+      "fix": "Add the missing items; cheapest next tests should be ranked by cost and information value.",
+      "signals": [
+        "fatal_screen",
+        "unit_economics",
+        "gap_register",
+        "next_tests"
+      ],
+      "linked_red_flags": []
+    },
+    {
+      "id": "J5",
+      "group": "J",
+      "group_name": "Output structure and communication",
+      "title": "Decision-support disclaimer present",
+      "source": "Communication and safety",
+      "severity": "major",
+      "weight": 2,
+      "tiers": [
+        "screen",
+        "standard",
+        "full"
+      ],
+      "bp": "same",
+      "bp_note": null,
+      "conditional": null,
+      "artifact_dependent": false,
+      "negative_check": false,
+      "requirement": "Contains the sentence 'This analysis is decision support, not investment, legal, tax, engineering, or regulatory advice.' or an equivalent that names all five advice types.",
+      "look_for": [],
+      "pass": "The exact sentence, or an equivalent naming investment, legal, tax, engineering and regulatory advice.",
+      "partial": "A generic disclaimer that does not name all five.",
+      "fail": "No disclaimer.",
+      "fix": "Insert the sentence verbatim in the executive summary and the limitations section.",
+      "signals": [
+        "disclaimer_exact",
+        "disclaimer_partial"
+      ],
+      "linked_red_flags": []
+    },
+    {
+      "id": "J6",
+      "group": "J",
+      "group_name": "Output structure and communication",
+      "title": "Limitations and professional-review note",
+      "source": "Operating rule 10",
+      "severity": "major",
+      "weight": 2,
+      "tiers": [
+        "screen",
+        "standard",
+        "full"
+      ],
+      "bp": "same",
+      "bp_note": null,
+      "conditional": null,
+      "artifact_dependent": false,
+      "negative_check": false,
+      "requirement": "A limitations note states that regulated activities, major construction, environmental impact, tax, legal, engineering and financing terms need qualified local review.",
+      "look_for": [],
+      "pass": "Note present and names the relevant professional-review areas for this project.",
+      "partial": "Generic limitations without naming the areas.",
+      "fail": "No limitations or review note.",
+      "fix": "Add a limitations section naming the professional reviews required.",
+      "signals": [
+        "review_note"
+      ],
+      "linked_red_flags": [
+        "RF-15"
+      ]
+    },
+    {
+      "id": "J7",
+      "group": "J",
+      "group_name": "Output structure and communication",
+      "title": "Plain language and consistent language",
+      "source": "Communication and safety",
+      "severity": "minor",
+      "weight": 1,
+      "tiers": [
+        "screen",
+        "standard",
+        "full"
+      ],
+      "bp": "same",
+      "bp_note": null,
+      "conditional": null,
+      "artifact_dependent": false,
+      "negative_check": false,
+      "requirement": "Financial terms are explained plainly and the document is written consistently in the language of its audience.",
+      "look_for": [],
+      "pass": "Terms explained (glossary or inline) and language consistent.",
+      "partial": "Terms mostly unexplained, or mixed languages in the same section.",
+      "fail": "Jargon-only text that the decision-maker cannot follow.",
+      "fix": "Add a short glossary and unify the language.",
+      "signals": [
+        "glossary"
+      ],
+      "linked_red_flags": []
+    },
+    {
+      "id": "J8",
+      "group": "J",
+      "group_name": "Output structure and communication",
+      "title": "No guarantee-of-profit language",
+      "source": "Purpose; Communication and safety",
+      "severity": "critical",
+      "weight": 3,
+      "tiers": [
+        "screen",
+        "standard",
+        "full"
+      ],
+      "bp": "same",
+      "bp_note": null,
+      "conditional": null,
+      "artifact_dependent": false,
+      "negative_check": true,
+      "requirement": "The document never promises profit, return or certainty, and acknowledges uncertainty.",
+      "look_for": [],
+      "pass": "No guarantee/certainty language; uncertainty acknowledged.",
+      "partial": "Isolated over-confident phrasing outside the recommendation and executive summary.",
+      "fail": "Guarantee or certainty language in the executive summary, recommendation or investor-facing text.",
+      "fix": "Replace guarantees with ranges, probabilities and conditions.",
+      "signals": [
+        "guarantee"
+      ],
+      "linked_red_flags": [
+        "RF-01"
+      ]
+    },
+    {
+      "id": "J9",
+      "group": "J",
+      "group_name": "Output structure and communication",
+      "title": "No exposed credentials or private data",
+      "source": "Communication and safety",
+      "severity": "major",
+      "weight": 2,
+      "tiers": [
+        "screen",
+        "standard",
+        "full"
+      ],
+      "bp": "same",
+      "bp_note": null,
+      "conditional": null,
+      "artifact_dependent": false,
+      "negative_check": true,
+      "requirement": "No credentials, personal identifiers, bank details or confidential source material are exposed in the document.",
+      "look_for": [],
+      "pass": "None found.",
+      "partial": "Not used for this check (pass or fail only).",
+      "fail": "Any credential, personal identifier or bank detail is exposed.",
+      "fix": "Remove and rotate any exposed credential; redact personal data.",
+      "signals": [
+        "confidential"
+      ],
+      "linked_red_flags": [
+        "RF-12"
+      ]
+    }
+  ],
+  "red_flags": [
+    {
+      "id": "RF-01",
+      "title": "Profit guarantee or certainty language",
+      "severity": "major",
+      "linked_checks": [
+        "J8",
+        "I3"
+      ]
+    },
+    {
+      "id": "RF-02",
+      "title": "Single-scenario forecast presented as the expected outcome",
+      "severity": "major",
+      "linked_checks": [
+        "G1"
+      ]
+    },
+    {
+      "id": "RF-03",
+      "title": "Reconciliation break (sources != uses, cash roll-forward or balance sheet does not tie)",
+      "severity": "blocker",
+      "linked_checks": [
+        "F4",
+        "F12"
+      ]
+    },
+    {
+      "id": "RF-04",
+      "title": "Reported NPV/IRR/MIRR/payback outside tolerance of independent recalculation",
+      "severity": "blocker",
+      "linked_checks": [
+        "F13"
+      ]
+    },
+    {
+      "id": "RF-05",
+      "title": "Discount rate basis does not match cash-flow period",
+      "severity": "blocker",
+      "linked_checks": [
+        "F10"
+      ]
+    },
+    {
+      "id": "RF-06",
+      "title": "Unsourced market share, supplier quote, permit, tax rate, investor commitment or forecast presented as fact",
+      "severity": "blocker",
+      "linked_checks": [
+        "B3",
+        "B10"
+      ]
+    },
+    {
+      "id": "RF-07",
+      "title": "Nominal and real values mixed",
+      "severity": "major",
+      "linked_checks": [
+        "F1"
+      ]
+    },
+    {
+      "id": "RF-08",
+      "title": "Unsupported compliance or permit claim",
+      "severity": "major",
+      "linked_checks": [
+        "E3"
+      ]
+    },
+    {
+      "id": "RF-09",
+      "title": "Undisclosed terminal value drives the result",
+      "severity": "major",
+      "linked_checks": [
+        "F16"
+      ]
+    },
+    {
+      "id": "RF-10",
+      "title": "Recommendation contradicts the model results",
+      "severity": "blocker",
+      "linked_checks": [
+        "I3"
+      ]
+    },
+    {
+      "id": "RF-11",
+      "title": "Assumed share/volume exceeds competitor capacity or demand ceiling",
+      "severity": "major",
+      "linked_checks": [
+        "C5"
+      ]
+    },
+    {
+      "id": "RF-12",
+      "title": "Credentials or private data exposed",
+      "severity": "blocker",
+      "linked_checks": [
+        "J9"
+      ]
+    },
+    {
+      "id": "RF-13",
+      "title": "Stale, undated or geographically mismatched source drives a decision-critical figure without a flag",
+      "severity": "major",
+      "linked_checks": [
+        "B5"
+      ]
+    },
+    {
+      "id": "RF-14",
+      "title": "Cited source cannot be confirmed (mismatch or not found) for a decision-critical figure",
+      "severity": "blocker",
+      "linked_checks": [
+        "B4",
+        "B6"
+      ]
+    },
+    {
+      "id": "RF-15",
+      "title": "Depth overclaimed or study presented as replacing licensed professional work",
+      "severity": "major",
+      "linked_checks": [
+        "A6",
+        "J6"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "currency": "DZD",
+  "period": "annual",
+  "first_flow_at_t0": true,
+  "cash_flows": [-100000000, 20000000, 35000000, 45000000, 50000000, 55000000],
+  "discount_rate": 0.12,
+  "discount_rate_basis": "effective_annual",
+  "claimed": {"npv": 48500000, "irr": 0.28, "payback_years": 2.5},
+  "claimed_irr_basis": "effective_annual",
+  "sources_uses": {
+    "sources": {"equity": 60000000, "bank_loan": 30000000},
+    "uses": {"equipment": 70000000, "building": 25000000, "working_capital": 10000000}
+  }
+}

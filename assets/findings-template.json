@@ -1,0 +1,824 @@
+{
+ "meta": {
+  "document": "",
+  "doc_type": "feasibility_study",
+  "tier_assessed": "standard",
+  "tier_claimed": "none",
+  "audit_date": "YYYY-MM-DD",
+  "document_sha256": "<from extraction_report.json>",
+  "files_reviewed": [],
+  "files_not_provided": [],
+  "extraction_warnings": []
+ },
+ "checks": [
+  {
+   "id": "A1",
+   "status": "fail",
+   "evidence": [
+    {
+     "location": "L0",
+     "quote": ""
+    }
+   ],
+   "gap": "",
+   "searched_for": []
+  },
+  {
+   "id": "A2",
+   "status": "fail",
+   "evidence": [
+    {
+     "location": "L0",
+     "quote": ""
+    }
+   ],
+   "gap": "",
+   "searched_for": []
+  },
+  {
+   "id": "A3",
+   "status": "fail",
+   "evidence": [
+    {
+     "location": "L0",
+     "quote": ""
+    }
+   ],
+   "gap": "",
+   "searched_for": []
+  },
+  {
+   "id": "A4",
+   "status": "fail",
+   "evidence": [
+    {
+     "location": "L0",
+     "quote": ""
+    }
+   ],
+   "gap": "",
+   "searched_for": []
+  },
+  {
+   "id": "A5",
+   "status": "fail",
+   "evidence": [
+    {
+     "location": "L0",
+     "quote": ""
+    }
+   ],
+   "gap": "",
+   "searched_for": []
+  },
+  {
+   "id": "A6",
+   "status": "fail",
+   "evidence": [
+    {
+     "location": "L0",
+     "quote": ""
+    }
+   ],
+   "gap": "",
+   "searched_for": []
+  },
+  {
+   "id": "B1",
+   "status": "fail",
+   "evidence": [
+    {
+     "location": "L0",
+     "quote": ""
+    }
+   ],
+   "gap": "",
+   "searched_for": []
+  },
+  {
+   "id": "B2",
+   "status": "fail",
+   "evidence": [
+    {
+     "location": "L0",
+     "quote": ""
+    }
+   ],
+   "gap": "",
+   "searched_for": []
+  },
+  {
+   "id": "B3",
+   "status": "fail",
+   "evidence": [
+    {
+     "location": "L0",
+     "quote": ""
+    }
+   ],
+   "gap": "",
+   "searched_for": []
+  },
+  {
+   "id": "B4",
+   "status": "fail",
+   "evidence": [
+    {
+     "location": "L0",
+     "quote": ""
+    }
+   ],
+   "gap": "",
+   "searched_for": []
+  },
+  {
+   "id": "B5",
+   "status": "fail",
+   "evidence": [
+    {
+     "location": "L0",
+     "quote": ""
+    }
+   ],
+   "gap": "",
+   "searched_for": []
+  },
+  {
+   "id": "B6",
+   "status": "fail",
+   "evidence": [
+    {
+     "location": "L0",
+     "quote": ""
+    }
+   ],
+   "gap": "",
+   "searched_for": []
+  },
+  {
+   "id": "B7",
+   "status": "fail",
+   "evidence": [
+    {
+     "location": "L0",
+     "quote": ""
+    }
+   ],
+   "gap": "",
+   "searched_for": []
+  },
+  {
+   "id": "B8",
+   "status": "fail",
+   "evidence": [
+    {
+     "location": "L0",
+     "quote": ""
+    }
+   ],
+   "gap": "",
+   "searched_for": []
+  },
+  {
+   "id": "B9",
+   "status": "fail",
+   "evidence": [
+    {
+     "location": "L0",
+     "quote": ""
+    }
+   ],
+   "gap": "",
+   "searched_for": []
+  },
+  {
+   "id": "B10",
+   "status": "fail",
+   "evidence": [
+    {
+     "location": "L0",
+     "quote": ""
+    }
+   ],
+   "gap": "",
+   "searched_for": []
+  },
+  {
+   "id": "C1",
+   "status": "fail",
+   "evidence": [
+    {
+     "location": "L0",
+     "quote": ""
+    }
+   ],
+   "gap": "",
+   "searched_for": []
+  },
+  {
+   "id": "C2",
+   "status": "fail",
+   "evidence": [
+    {
+     "location": "L0",
+     "quote": ""
+    }
+   ],
+   "gap": "",
+   "searched_for": []
+  },
+  {
+   "id": "C3",
+   "status": "fail",
+   "evidence": [
+    {
+     "location": "L0",
+     "quote": ""
+    }
+   ],
+   "gap": "",
+   "searched_for": []
+  },
+  {
+   "id": "C4",
+   "status": "fail",
+   "evidence": [
+    {
+     "location": "L0",
+     "quote": ""
+    }
+   ],
+   "gap": "",
+   "searched_for": []
+  },
+  {
+   "id": "C5",
+   "status": "fail",
+   "evidence": [
+    {
+     "location": "L0",
+     "quote": ""
+    }
+   ],
+   "gap": "",
+   "searched_for": []
+  },
+  {
+   "id": "C6",
+   "status": "fail",
+   "evidence": [
+    {
+     "location": "L0",
+     "quote": ""
+    }
+   ],
+   "gap": "",
+   "searched_for": []
+  },
+  {
+   "id": "D1",
+   "status": "fail",
+   "evidence": [
+    {
+     "location": "L0",
+     "quote": ""
+    }
+   ],
+   "gap": "",
+   "searched_for": []
+  },
+  {
+   "id": "D2",
+   "status": "fail",
+   "evidence": [
+    {
+     "location": "L0",
+     "quote": ""
+    }
+   ],
+   "gap": "",
+   "searched_for": []
+  },
+  {
+   "id": "D3",
+   "status": "fail",
+   "evidence": [
+    {
+     "location": "L0",
+     "quote": ""
+    }
+   ],
+   "gap": "",
+   "searched_for": []
+  },
+  {
+   "id": "D4",
+   "status": "fail",
+   "evidence": [
+    {
+     "location": "L0",
+     "quote": ""
+    }
+   ],
+   "gap": "",
+   "searched_for": []
+  },
+  {
+   "id": "D5",
+   "status": "fail",
+   "evidence": [
+    {
+     "location": "L0",
+     "quote": ""
+    }
+   ],
+   "gap": "",
+   "searched_for": []
+  },
+  {
+   "id": "E1",
+   "status": "fail",
+   "evidence": [
+    {
+     "location": "L0",
+     "quote": ""
+    }
+   ],
+   "gap": "",
+   "searched_for": []
+  },
+  {
+   "id": "E2",
+   "status": "fail",
+   "evidence": [
+    {
+     "location": "L0",
+     "quote": ""
+    }
+   ],
+   "gap": "",
+   "searched_for": []
+  },
+  {
+   "id": "E3",
+   "status": "fail",
+   "evidence": [
+    {
+     "location": "L0",
+     "quote": ""
+    }
+   ],
+   "gap": "",
+   "searched_for": []
+  },
+  {
+   "id": "E4",
+   "status": "fail",
+   "evidence": [
+    {
+     "location": "L0",
+     "quote": ""
+    }
+   ],
+   "gap": "",
+   "searched_for": []
+  },
+  {
+   "id": "F1",
+   "status": "fail",
+   "evidence": [
+    {
+     "location": "L0",
+     "quote": ""
+    }
+   ],
+   "gap": "",
+   "searched_for": []
+  },
+  {
+   "id": "F2",
+   "status": "fail",
+   "evidence": [
+    {
+     "location": "L0",
+     "quote": ""
+    }
+   ],
+   "gap": "",
+   "searched_for": []
+  },
+  {
+   "id": "F3",
+   "status": "fail",
+   "evidence": [
+    {
+     "location": "L0",
+     "quote": ""
+    }
+   ],
+   "gap": "",
+   "searched_for": []
+  },
+  {
+   "id": "F4",
+   "status": "fail",
+   "evidence": [
+    {
+     "location": "L0",
+     "quote": ""
+    }
+   ],
+   "gap": "",
+   "searched_for": []
+  },
+  {
+   "id": "F5",
+   "status": "fail",
+   "evidence": [
+    {
+     "location": "L0",
+     "quote": ""
+    }
+   ],
+   "gap": "",
+   "searched_for": []
+  },
+  {
+   "id": "F6",
+   "status": "fail",
+   "evidence": [
+    {
+     "location": "L0",
+     "quote": ""
+    }
+   ],
+   "gap": "",
+   "searched_for": []
+  },
+  {
+   "id": "F7",
+   "status": "fail",
+   "evidence": [
+    {
+     "location": "L0",
+     "quote": ""
+    }
+   ],
+   "gap": "",
+   "searched_for": []
+  },
+  {
+   "id": "F8",
+   "status": "fail",
+   "evidence": [
+    {
+     "location": "L0",
+     "quote": ""
+    }
+   ],
+   "gap": "",
+   "searched_for": []
+  },
+  {
+   "id": "F9",
+   "status": "fail",
+   "evidence": [
+    {
+     "location": "L0",
+     "quote": ""
+    }
+   ],
+   "gap": "",
+   "searched_for": []
+  },
+  {
+   "id": "F10",
+   "status": "fail",
+   "evidence": [
+    {
+     "location": "L0",
+     "quote": ""
+    }
+   ],
+   "gap": "",
+   "searched_for": []
+  },
+  {
+   "id": "F11",
+   "status": "fail",
+   "evidence": [
+    {
+     "location": "L0",
+     "quote": ""
+    }
+   ],
+   "gap": "",
+   "searched_for": []
+  },
+  {
+   "id": "F12",
+   "status": "fail",
+   "evidence": [
+    {
+     "location": "L0",
+     "quote": ""
+    }
+   ],
+   "gap": "",
+   "searched_for": []
+  },
+  {
+   "id": "F13",
+   "status": "fail",
+   "evidence": [
+    {
+     "location": "L0",
+     "quote": ""
+    }
+   ],
+   "gap": "",
+   "searched_for": []
+  },
+  {
+   "id": "F14",
+   "status": "fail",
+   "evidence": [
+    {
+     "location": "L0",
+     "quote": ""
+    }
+   ],
+   "gap": "",
+   "searched_for": []
+  },
+  {
+   "id": "F15",
+   "status": "fail",
+   "evidence": [
+    {
+     "location": "L0",
+     "quote": ""
+    }
+   ],
+   "gap": "",
+   "searched_for": []
+  },
+  {
+   "id": "F16",
+   "status": "fail",
+   "evidence": [
+    {
+     "location": "L0",
+     "quote": ""
+    }
+   ],
+   "gap": "",
+   "searched_for": []
+  },
+  {
+   "id": "G1",
+   "status": "fail",
+   "evidence": [
+    {
+     "location": "L0",
+     "quote": ""
+    }
+   ],
+   "gap": "",
+   "searched_for": []
+  },
+  {
+   "id": "G2",
+   "status": "fail",
+   "evidence": [
+    {
+     "location": "L0",
+     "quote": ""
+    }
+   ],
+   "gap": "",
+   "searched_for": []
+  },
+  {
+   "id": "G3",
+   "status": "fail",
+   "evidence": [
+    {
+     "location": "L0",
+     "quote": ""
+    }
+   ],
+   "gap": "",
+   "searched_for": []
+  },
+  {
+   "id": "G4",
+   "status": "fail",
+   "evidence": [
+    {
+     "location": "L0",
+     "quote": ""
+    }
+   ],
+   "gap": "",
+   "searched_for": []
+  },
+  {
+   "id": "G5",
+   "status": "fail",
+   "evidence": [
+    {
+     "location": "L0",
+     "quote": ""
+    }
+   ],
+   "gap": "",
+   "searched_for": []
+  },
+  {
+   "id": "I1",
+   "status": "fail",
+   "evidence": [
+    {
+     "location": "L0",
+     "quote": ""
+    }
+   ],
+   "gap": "",
+   "searched_for": []
+  },
+  {
+   "id": "I2",
+   "status": "fail",
+   "evidence": [
+    {
+     "location": "L0",
+     "quote": ""
+    }
+   ],
+   "gap": "",
+   "searched_for": []
+  },
+  {
+   "id": "I3",
+   "status": "fail",
+   "evidence": [
+    {
+     "location": "L0",
+     "quote": ""
+    }
+   ],
+   "gap": "",
+   "searched_for": []
+  },
+  {
+   "id": "I4",
+   "status": "fail",
+   "evidence": [
+    {
+     "location": "L0",
+     "quote": ""
+    }
+   ],
+   "gap": "",
+   "searched_for": []
+  },
+  {
+   "id": "I5",
+   "status": "fail",
+   "evidence": [
+    {
+     "location": "L0",
+     "quote": ""
+    }
+   ],
+   "gap": "",
+   "searched_for": []
+  },
+  {
+   "id": "I6",
+   "status": "fail",
+   "evidence": [
+    {
+     "location": "L0",
+     "quote": ""
+    }
+   ],
+   "gap": "",
+   "searched_for": []
+  },
+  {
+   "id": "J1",
+   "status": "fail",
+   "evidence": [
+    {
+     "location": "L0",
+     "quote": ""
+    }
+   ],
+   "gap": "",
+   "searched_for": []
+  },
+  {
+   "id": "J2",
+   "status": "fail",
+   "evidence": [
+    {
+     "location": "L0",
+     "quote": ""
+    }
+   ],
+   "gap": "",
+   "searched_for": []
+  },
+  {
+   "id": "J5",
+   "status": "fail",
+   "evidence": [
+    {
+     "location": "L0",
+     "quote": ""
+    }
+   ],
+   "gap": "",
+   "searched_for": []
+  },
+  {
+   "id": "J6",
+   "status": "fail",
+   "evidence": [
+    {
+     "location": "L0",
+     "quote": ""
+    }
+   ],
+   "gap": "",
+   "searched_for": []
+  },
+  {
+   "id": "J7",
+   "status": "fail",
+   "evidence": [
+    {
+     "location": "L0",
+     "quote": ""
+    }
+   ],
+   "gap": "",
+   "searched_for": []
+  },
+  {
+   "id": "J8",
+   "status": "fail",
+   "evidence": [
+    {
+     "location": "L0",
+     "quote": ""
+    }
+   ],
+   "gap": "",
+   "searched_for": []
+  },
+  {
+   "id": "J9",
+   "status": "fail",
+   "evidence": [
+    {
+     "location": "L0",
+     "quote": ""
+    }
+   ],
+   "gap": "",
+   "searched_for": []
+  }
+ ],
+ "red_flags": [
+  {
+   "id": "RF-00",
+   "confirmed": true,
+   "location": "L0",
+   "quote": "",
+   "explanation": ""
+  }
+ ],
+ "number_spot_check": [
+  {
+   "value": "",
+   "location": "L0",
+   "claimed_label": "none",
+   "verdict": "unsupported",
+   "decision_critical": true,
+   "note": ""
+  }
+ ],
+ "source_verification": [
+  {
+   "source": "",
+   "method": "web_search",
+   "result": "confirmed",
+   "decision_critical": true,
+   "note": ""
+  }
+ ],
+ "_help": "Skeleton for tier 'standard'. Remove entries for checks not required by your tier, add J4 for screen / H1,J3 for full. Replace every placeholder; remove the example red flag if none applies. See references/findings-schema.md."
+}

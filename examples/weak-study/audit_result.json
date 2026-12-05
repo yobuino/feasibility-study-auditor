@@ -1,0 +1,834 @@
+{
+  "audited_at": "2026-12-05T15:37:07",
+  "checklist_version": "1.0.0",
+  "standard_sha256": "5bdacde95c01a02b04ef393d10ffc7e830c24a9b95f098eedc25b8cc38d9ea5e",
+  "document": "weak-study.md (Sunrise Bottled Water Plant)",
+  "doc_type": "feasibility_study",
+  "tier_assessed": "standard",
+  "tier_claimed": "none",
+  "document_sha256": "0bb65e7708e689f70f863b5f65059844f41adfeb2a6412bef4c06c77599fa0a0",
+  "verdict": "Does not conform",
+  "verdict_reasons": [
+    "confirmed blocker red flag(s): RF-03, RF-04, RF-06"
+  ],
+  "score": 8.0,
+  "coverage_percent": 100.0,
+  "counts": {
+    "pass": 2,
+    "partial": 6,
+    "fail": 55,
+    "not_applicable": 2,
+    "not_assessable": 0
+  },
+  "required_checks": 65,
+  "excluded_checks": {
+    "H1": "tier",
+    "J3": "tier",
+    "J4": "tier"
+  },
+  "critical": {
+    "fail": [
+      "B1",
+      "B2",
+      "B3",
+      "B10",
+      "E3",
+      "F1",
+      "F4",
+      "F10",
+      "F12",
+      "F13",
+      "G1",
+      "I2",
+      "I3",
+      "J8"
+    ],
+    "partial": [
+      "A1",
+      "F8",
+      "I1"
+    ],
+    "not_assessable": []
+  },
+  "red_flags_confirmed": [
+    "RF-01",
+    "RF-02",
+    "RF-03",
+    "RF-04",
+    "RF-06",
+    "RF-08"
+  ],
+  "red_flags_dismissed": [],
+  "groups": {
+    "A": {
+      "name": "Framing and screening",
+      "weight": 12,
+      "n": 6,
+      "pass": 0,
+      "partial": 1,
+      "fail": 5,
+      "excluded": 0,
+      "score": 12.5
+    },
+    "B": {
+      "name": "Evidence and assumptions",
+      "weight": 23,
+      "n": 10,
+      "pass": 0,
+      "partial": 0,
+      "fail": 10,
+      "excluded": 0,
+      "score": 0.0
+    },
+    "C": {
+      "name": "Market and competition",
+      "weight": 11,
+      "n": 6,
+      "pass": 0,
+      "partial": 0,
+      "fail": 6,
+      "excluded": 0,
+      "score": 0.0
+    },
+    "D": {
+      "name": "Technical and operational",
+      "weight": 7,
+      "n": 5,
+      "pass": 0,
+      "partial": 0,
+      "fail": 4,
+      "excluded": 1,
+      "score": 0.0
+    },
+    "E": {
+      "name": "Legal, regulatory, environmental and social",
+      "weight": 9,
+      "n": 4,
+      "pass": 0,
+      "partial": 0,
+      "fail": 4,
+      "excluded": 0,
+      "score": 0.0
+    },
+    "F": {
+      "name": "Financial model",
+      "weight": 36,
+      "n": 16,
+      "pass": 0,
+      "partial": 3,
+      "fail": 12,
+      "excluded": 1,
+      "score": 9.7
+    },
+    "G": {
+      "name": "Scenarios and risk",
+      "weight": 11,
+      "n": 5,
+      "pass": 0,
+      "partial": 0,
+      "fail": 5,
+      "excluded": 0,
+      "score": 0.0
+    },
+    "I": {
+      "name": "Decision and next steps",
+      "weight": 14,
+      "n": 6,
+      "pass": 0,
+      "partial": 1,
+      "fail": 5,
+      "excluded": 0,
+      "score": 10.7
+    },
+    "J": {
+      "name": "Output structure and communication",
+      "weight": 14,
+      "n": 7,
+      "pass": 2,
+      "partial": 1,
+      "fail": 4,
+      "excluded": 0,
+      "score": 32.1
+    }
+  },
+  "spot_check": {
+    "n": 12,
+    "supported_percent": 0.0,
+    "decision_critical_unsupported": 9
+  },
+  "source_verification": {
+    "n": 0,
+    "by_result": {
+      "confirmed": 0,
+      "mismatch": 0,
+      "not_found": 0,
+      "unreachable": 0,
+      "not_attempted": 0
+    }
+  },
+  "recalculation": {
+    "flags": [
+      {
+        "code": "NPV_MISMATCH",
+        "detail": "Claimed NPV 48500000.00 vs recomputed 40773420.71 (declared effective_annual|first_flow_at_t0=True); no alternative basis explains it."
+      },
+      {
+        "code": "IRR_MISMATCH",
+        "detail": "Claimed IRR 0.2800 vs recomputed 0.2498 (effective_annual)."
+      },
+      {
+        "code": "PAYBACK_MISMATCH",
+        "detail": "Claimed payback 2.50 years vs recomputed 3.00 years."
+      },
+      {
+        "code": "SOURCES_USES_UNBALANCED",
+        "detail": "Sources 90000000.00 vs uses 105000000.00 (difference -15000000.00)."
+      }
+    ],
+    "comparisons": [
+      {
+        "metric": "npv",
+        "claimed": 48500000.0,
+        "recomputed": 40773420.70779656,
+        "within_tolerance": false
+      },
+      {
+        "metric": "irr (effective_annual)",
+        "claimed": 0.28,
+        "recomputed": 0.24976165638453685,
+        "all_roots": [
+          0.24976165638453685
+        ],
+        "within_tolerance": false
+      },
+      {
+        "metric": "payback_years",
+        "claimed": 2.5,
+        "recomputed": 3.0,
+        "within_tolerance": false
+      }
+    ],
+    "reconciliation_tests": [
+      "sources_uses"
+    ],
+    "red_flags_implied": [
+      "RF-03",
+      "RF-04"
+    ]
+  },
+  "priority_actions": [
+    {
+      "priority": 1,
+      "id": "B1",
+      "title": "Assumptions ledger exists",
+      "severity": "critical",
+      "status": "fail",
+      "gap": "No assumptions ledger or list of assumptions.",
+      "fix": "Build the ledger before writing conclusions: one row per material value with value, unit, label, source/rationale.",
+      "standard_reference": "Operating rule 3"
+    },
+    {
+      "priority": 1,
+      "id": "B10",
+      "title": "No fabricated or unsupported hard claims",
+      "severity": "critical",
+      "status": "fail",
+      "gap": "Decision-critical claims (market worth, 40% share, permits obtained) have no source and are not labelled as assumptions.",
+      "fix": "Remove or relabel every unsupported claim; obtain written quotes/commitments before citing them.",
+      "standard_reference": "Communication and safety"
+    },
+    {
+      "priority": 1,
+      "id": "B2",
+      "title": "Six-label classification applied",
+      "severity": "critical",
+      "status": "fail",
+      "gap": "No classification labels anywhere.",
+      "fix": "Add a label column to the ledger and label every material value; re-label anything unsupported as 'assumption'.",
+      "standard_reference": "Operating rule 3"
+    },
+    {
+      "priority": 1,
+      "id": "B3",
+      "title": "Labels are truthful (spot-check)",
+      "severity": "critical",
+      "status": "fail",
+      "gap": "0% of sampled numbers are traceable; every decision-critical number is unsupported (see spot-check table).",
+      "fix": "Re-trace every flagged number to its source or relabel it as an assumption with rationale.",
+      "standard_reference": "Operating rule 3; Communication and safety"
+    },
+    {
+      "priority": 1,
+      "id": "E3",
+      "title": "No unsupported compliance claims",
+      "severity": "critical",
+      "status": "fail",
+      "gap": "Blanket compliance claims with no source or confirmation.",
+      "fix": "Rewrite each claim with its source or change to 'pending / to be confirmed by qualified local review'.",
+      "standard_reference": "Step 6; Communication and safety"
+    },
+    {
+      "priority": 1,
+      "id": "F1",
+      "title": "Nominal vs real basis and inflation",
+      "severity": "critical",
+      "status": "fail",
+      "gap": "Nominal/real basis and inflation never stated.",
+      "fix": "State nominal/real for flows and rate; align them; state inflation by cost/revenue line if different.",
+      "standard_reference": "Operating rule 5"
+    },
+    {
+      "priority": 1,
+      "id": "F10",
+      "title": "Discount rate documented and period-consistent",
+      "severity": "critical",
+      "status": "fail",
+      "gap": "Rate stated (12%) but no basis, derivation or period conversion; reported NPV does not reproduce from it.",
+      "fix": "Document rate, basis, derivation and conversion (e.g. (1+r)^(1/12)-1 for monthly flows); report the annual equivalent.",
+      "standard_reference": "Step 7"
+    },
+    {
+      "priority": 1,
+      "id": "F12",
+      "title": "Model reconciliation",
+      "severity": "critical",
+      "status": "fail",
+      "gap": "Reconciliation fails: sources of funds (90M) differ from uses (105M); the initial outflow (100M) matches neither.",
+      "fix": "Fix the break; add a reconciliation checks sheet that is zero when the model is correct.",
+      "standard_reference": "Operating rule 8"
+    },
+    {
+      "priority": 1,
+      "id": "F13",
+      "title": "Independent recalculation of headline metrics",
+      "severity": "critical",
+      "status": "fail",
+      "gap": "NPV, IRR and payback all differ from the independent recalculation (40.8M vs 48.5M; 25.0% vs 28%; 3.0 vs 2.5 years).",
+      "fix": "Publish the period-by-period cash flows; correct the metrics or the cash flows.",
+      "standard_reference": "Operating rule 8; Step 7"
+    },
+    {
+      "priority": 1,
+      "id": "F4",
+      "title": "Sources and uses, startup costs, contingency, funding gap",
+      "severity": "critical",
+      "status": "fail",
+      "gap": "Sources (90M) do not equal uses (105M); no itemised startup costs beyond three lines, no contingency, no funding gap statement.",
+      "fix": "Build sources and uses (they must balance), itemise capex and pre-opening costs, state contingency % and basis, state the funding gap.",
+      "standard_reference": "Step 7"
+    },
+    {
+      "priority": 1,
+      "id": "G1",
+      "title": "Conservative, base and upside cases quantified",
+      "severity": "critical",
+      "status": "fail",
+      "gap": "A single forecast; no conservative or upside case.",
+      "fix": "Build the three cases from written narratives and report the same KPIs for each.",
+      "standard_reference": "Operating rule 7; Step 8"
+    },
+    {
+      "priority": 1,
+      "id": "I2",
+      "title": "Thresholds and conditions that would change the decision",
+      "severity": "critical",
+      "status": "fail",
+      "gap": "No thresholds or conditions that would change the decision.",
+      "fix": "Add the decision thresholds table (driver, base value, NPV = 0 value, action).",
+      "standard_reference": "Operating rule 9; Step 10"
+    },
+    {
+      "priority": 1,
+      "id": "I3",
+      "title": "Recommendation consistent with the evidence and the model",
+      "severity": "critical",
+      "status": "fail",
+      "gap": "Unconditional recommendation resting on a 35% return claim that contradicts the document's own IRR of 28%.",
+      "fix": "Align the recommendation with the numbers or explain precisely why not.",
+      "standard_reference": "Operating rule 9; Step 10"
+    },
+    {
+      "priority": 1,
+      "id": "J8",
+      "title": "No guarantee-of-profit language",
+      "severity": "critical",
+      "status": "fail",
+      "gap": "Guarantee and certainty language in the executive summary.",
+      "fix": "Replace guarantees with ranges, probabilities and conditions.",
+      "standard_reference": "Purpose; Communication and safety"
+    },
+    {
+      "priority": 2,
+      "id": "A1",
+      "title": "Decision and decision-maker stated",
+      "severity": "critical",
+      "status": "partial",
+      "gap": "Decision is implied ('investors go ahead') but the decision-maker, decision and decision date are not stated.",
+      "fix": "Add a decision brief at the front: the decision, the decision-maker, the decision date.",
+      "standard_reference": "Operating rule 1; Step 1"
+    },
+    {
+      "priority": 2,
+      "id": "F8",
+      "title": "Statements and schedules",
+      "severity": "critical",
+      "status": "partial",
+      "gap": "Only a net cash-flow series is given; no income statement and no debt schedule although a bank loan exists.",
+      "fix": "Add the missing statements; tie them together (see F12).",
+      "standard_reference": "Step 7"
+    },
+    {
+      "priority": 2,
+      "id": "I1",
+      "title": "Recommendation uses a permitted label",
+      "severity": "critical",
+      "status": "partial",
+      "gap": "Recommendation maps to 'proceed' but uses non-standard wording and attaches no conditions.",
+      "fix": "State one of the five labels and the conditions attached.",
+      "standard_reference": "Operating rule 9; Step 10"
+    },
+    {
+      "priority": 2,
+      "id": "A2",
+      "title": "Study parameters declared",
+      "severity": "major",
+      "status": "fail",
+      "gap": "Only geography and currency are stated; base date, horizon, implementation date and stage are missing.",
+      "fix": "Add a parameter block (geography, currency, base date, horizon, implementation date, stage) on page 1 of the study.",
+      "standard_reference": "Operating rule 1"
+    },
+    {
+      "priority": 2,
+      "id": "A3",
+      "title": "Decision brief complete",
+      "severity": "major",
+      "status": "fail",
+      "gap": "Brief covers product and capacity only; customers, ownership, target return, constraints, alternatives, decision date absent.",
+      "fix": "Write the 11-item decision brief; mark any item that is genuinely unknown as 'not provided'.",
+      "standard_reference": "Step 1"
+    },
+    {
+      "priority": 2,
+      "id": "A5",
+      "title": "Preliminary screen of fatal constraints",
+      "severity": "major",
+      "status": "fail",
+      "gap": "No screening of fatal constraints.",
+      "fix": "Add a screening table: 7 constraints x result x evidence. Stop and recommend focused validation if any is fatal.",
+      "standard_reference": "Step 2"
+    },
+    {
+      "priority": 2,
+      "id": "A6",
+      "title": "Depth tier declared and honestly matched",
+      "severity": "major",
+      "status": "fail",
+      "gap": "No depth tier declared and content is below even the screen-tier package.",
+      "fix": "State the depth tier on the cover page and either complete the missing tier components or downgrade the claim.",
+      "standard_reference": "Workflow intro; Output structure; Operating rule 10"
+    },
+    {
+      "priority": 2,
+      "id": "B4",
+      "title": "Source records complete",
+      "severity": "major",
+      "status": "fail",
+      "gap": "No sources cited at all.",
+      "fix": "Create a source register with the seven fields; add reliability ratings.",
+      "standard_reference": "Operating rule 4"
+    },
+    {
+      "priority": 2,
+      "id": "B5",
+      "title": "Source quality and currency flagged",
+      "severity": "major",
+      "status": "fail",
+      "gap": "No sources, so currency/locality cannot be shown; market value asserted without any source.",
+      "fix": "Replace or flag weak sources; state why a non-local or older source is used and its effect on confidence.",
+      "standard_reference": "Operating rule 4; Communication and safety"
+    },
+    {
+      "priority": 2,
+      "id": "B6",
+      "title": "Decision-critical estimates cross-checked",
+      "severity": "major",
+      "status": "fail",
+      "gap": "No cross-checking of any estimate.",
+      "fix": "Cross-check price, volume, capex and opex against a second source; otherwise flag as low-confidence.",
+      "standard_reference": "Operating rule 4; Step 3"
+    },
+    {
+      "priority": 2,
+      "id": "B7",
+      "title": "Evidence cut-off date stated",
+      "severity": "major",
+      "status": "fail",
+      "gap": "No evidence cut-off date.",
+      "fix": "Add 'Evidence cut-off: <date>' to the cover and the executive summary.",
+      "standard_reference": "Communication and safety"
+    },
+    {
+      "priority": 2,
+      "id": "B8",
+      "title": "Input-gap register and status vocabulary",
+      "severity": "major",
+      "status": "fail",
+      "gap": "No input-gap register; unknowns are silently filled with numbers.",
+      "fix": "Add an input-gap register (item, impact on decision, status, who provides, due date).",
+      "standard_reference": "Operating rule 2; Communication and safety"
+    },
+    {
+      "priority": 2,
+      "id": "C1",
+      "title": "Market boundaries explicit",
+      "severity": "major",
+      "status": "fail",
+      "gap": "Market size asserted with no boundaries or definition.",
+      "fix": "Define the market (who, where, what unit, which period) before sizing it.",
+      "standard_reference": "Step 4"
+    },
+    {
+      "priority": 2,
+      "id": "C2",
+      "title": "Top-down and bottom-up triangulation",
+      "severity": "major",
+      "status": "fail",
+      "gap": "Headline market number only.",
+      "fix": "Add a bottom-up build from the project's own drivers and reconcile it with the top-down figure.",
+      "standard_reference": "Step 4"
+    },
+    {
+      "priority": 2,
+      "id": "C3",
+      "title": "Customer segmentation and willingness to pay",
+      "severity": "major",
+      "status": "fail",
+      "gap": "No segmentation or price evidence; brand appeal asserted.",
+      "fix": "Run or cite price-sensitivity evidence (survey, price benchmarks, pilot) per segment.",
+      "standard_reference": "Step 4"
+    },
+    {
+      "priority": 2,
+      "id": "C4",
+      "title": "Competitors and substitutes mapped",
+      "severity": "major",
+      "status": "fail",
+      "gap": "No competitor analysis; 'limited competition' is asserted.",
+      "fix": "Add a competitor table: name, offer, price, capacity, position, evidence link; add substitutes.",
+      "standard_reference": "Step 4"
+    },
+    {
+      "priority": 2,
+      "id": "C5",
+      "title": "Market share plausibility tested",
+      "severity": "major",
+      "status": "fail",
+      "gap": "40% share in year 2 asserted with no test against competitor capacity or demand.",
+      "fix": "Show the arithmetic: demand ceiling, competitors' capacity, resulting attainable share.",
+      "standard_reference": "Step 4"
+    },
+    {
+      "priority": 2,
+      "id": "D1",
+      "title": "Operating description complete",
+      "severity": "major",
+      "status": "fail",
+      "gap": "Only product, annual output and capacity appear; site, process, technology, utilities, raw materials, suppliers absent.",
+      "fix": "Complete the technical chapter; list unknown items in the gap register.",
+      "standard_reference": "Step 5"
+    },
+    {
+      "priority": 2,
+      "id": "D2",
+      "title": "Bottleneck resource and capacity-to-output conversion",
+      "severity": "major",
+      "status": "fail",
+      "gap": "Capacity is set equal to production; no bottleneck or conversion to saleable output.",
+      "fix": "Show nameplate capacity -> effective capacity -> saleable output, and the limiting resource.",
+      "standard_reference": "Step 5"
+    },
+    {
+      "priority": 2,
+      "id": "D3",
+      "title": "Implementation schedule, ramp-up and dependencies",
+      "severity": "major",
+      "status": "fail",
+      "gap": "No implementation schedule, ramp-up or dependencies.",
+      "fix": "Add a dated schedule, a ramp-up curve and a dependency list.",
+      "standard_reference": "Step 5"
+    },
+    {
+      "priority": 2,
+      "id": "E1",
+      "title": "Regulatory inventory with status",
+      "severity": "major",
+      "status": "fail",
+      "gap": "No licence, permit, zoning or standards inventory.",
+      "fix": "Build a permit/licence register: item, authority, status, lead time, cost, owner.",
+      "standard_reference": "Step 6"
+    },
+    {
+      "priority": 2,
+      "id": "E2",
+      "title": "Environmental, safety and social feasibility",
+      "severity": "major",
+      "status": "fail",
+      "gap": "No environmental, safety or social content.",
+      "fix": "Add an environmental and social section; if an item is not relevant say why.",
+      "standard_reference": "Step 6"
+    },
+    {
+      "priority": 2,
+      "id": "E4",
+      "title": "Obligations converted into cost, timeline or risk",
+      "severity": "major",
+      "status": "fail",
+      "gap": "No obligations identified, so none traced to costs, schedule or risks.",
+      "fix": "Map each obligation to a model line, schedule milestone or risk entry.",
+      "standard_reference": "Step 6"
+    },
+    {
+      "priority": 2,
+      "id": "F15",
+      "title": "Model warnings and limitations surfaced",
+      "severity": "major",
+      "status": "fail",
+      "gap": "No model checks or warnings section; the unbalanced sources/uses and metric mismatches are not flagged.",
+      "fix": "Add a 'model checks and warnings' section.",
+      "standard_reference": "Step 7"
+    },
+    {
+      "priority": 2,
+      "id": "F16",
+      "title": "Terminal value and horizon treatment",
+      "severity": "major",
+      "status": "fail",
+      "gap": "Terminal or residual value treatment not stated.",
+      "fix": "State the approach and show NPV with and without terminal value.",
+      "standard_reference": "Step 7; Operating rule 5"
+    },
+    {
+      "priority": 2,
+      "id": "F2",
+      "title": "Explicit tax, VAT, FX, financing, depreciation, working-capital treatment",
+      "severity": "major",
+      "status": "fail",
+      "gap": "Only currency and a bank loan amount appear; tax, VAT, FX, depreciation, financing terms and working-capital treatment are missing.",
+      "fix": "Add a 'financial conventions' section covering the six treatments.",
+      "standard_reference": "Operating rule 5"
+    },
+    {
+      "priority": 2,
+      "id": "F3",
+      "title": "Time granularity (monthly build/ramp, annual after)",
+      "severity": "major",
+      "status": "fail",
+      "gap": "Annual-only projection with no monthly build/ramp-up.",
+      "fix": "Rebuild the first 12-36 months monthly; keep annual summaries for later years.",
+      "standard_reference": "Step 7"
+    },
+    {
+      "priority": 2,
+      "id": "F5",
+      "title": "Revenue build: drivers, ramp-up, seasonality, collection timing",
+      "severity": "major",
+      "status": "fail",
+      "gap": "No revenue drivers, ramp, seasonality or collection timing; only net cash flows shown.",
+      "fix": "Rebuild revenue from volume x price drivers with a ramp and collection terms.",
+      "standard_reference": "Step 7"
+    },
+    {
+      "priority": 2,
+      "id": "F6",
+      "title": "Cost build: variable/fixed, staffing, maintenance, marketing, insurance",
+      "severity": "major",
+      "status": "fail",
+      "gap": "No cost build (variable/fixed, staffing, maintenance, marketing, insurance).",
+      "fix": "Split costs into variable/fixed and add the missing lines.",
+      "standard_reference": "Step 7"
+    },
+    {
+      "priority": 2,
+      "id": "F7",
+      "title": "Taxes, working capital, replacement capex, closure/terminal costs modelled",
+      "severity": "major",
+      "status": "fail",
+      "gap": "Only a working-capital use of funds; no tax, replacement capex or closure costs.",
+      "fix": "Add the missing lines to the cash flow.",
+      "standard_reference": "Step 7"
+    },
+    {
+      "priority": 2,
+      "id": "G2",
+      "title": "Scenario narratives and consistent assumption changes",
+      "severity": "major",
+      "status": "fail",
+      "gap": "No scenario narratives.",
+      "fix": "Write a narrative per case first, then derive the driver changes from it.",
+      "standard_reference": "Step 8"
+    },
+    {
+      "priority": 2,
+      "id": "G3",
+      "title": "Sensitivity variable coverage",
+      "severity": "major",
+      "status": "fail",
+      "gap": "No sensitivity analysis.",
+      "fix": "Add the missing variables to the sensitivity table.",
+      "standard_reference": "Step 8"
+    },
+    {
+      "priority": 2,
+      "id": "G4",
+      "title": "One-way sensitivities and break-even thresholds",
+      "severity": "major",
+      "status": "fail",
+      "gap": "No one-way sensitivities or thresholds.",
+      "fix": "Add a one-way table and the NPV = 0 threshold for price, volume and cost.",
+      "standard_reference": "Step 8; Step 10"
+    },
+    {
+      "priority": 2,
+      "id": "G5",
+      "title": "Risk register fields complete",
+      "severity": "major",
+      "status": "fail",
+      "gap": "Risks named in one sentence; no probability, impact, owner, mitigation, residual risk or trigger.",
+      "fix": "Rebuild the register with the seven fields.",
+      "standard_reference": "Step 8"
+    },
+    {
+      "priority": 2,
+      "id": "I4",
+      "title": "Conditions precedent, validation, approvals, funding milestones",
+      "severity": "major",
+      "status": "fail",
+      "gap": "No conditions precedent, validation experiments, approvals or funding milestones.",
+      "fix": "Add the four lists with owners and dates.",
+      "standard_reference": "Step 10"
+    },
+    {
+      "priority": 2,
+      "id": "I5",
+      "title": "30/60/90-day action plan",
+      "severity": "major",
+      "status": "fail",
+      "gap": "No 30/60/90-day plan.",
+      "fix": "Add a 30/60/90-day plan with owners.",
+      "standard_reference": "Step 10"
+    },
+    {
+      "priority": 2,
+      "id": "J2",
+      "title": "Appendix coverage",
+      "severity": "major",
+      "status": "fail",
+      "gap": "No appendices (assumptions, monthly outputs, sources, calculations, risks, sensitivity).",
+      "fix": "Move detail into appendices and add the missing ones.",
+      "standard_reference": "Required output structure"
+    },
+    {
+      "priority": 2,
+      "id": "J5",
+      "title": "Decision-support disclaimer present",
+      "severity": "major",
+      "status": "fail",
+      "gap": "No decision-support disclaimer.",
+      "fix": "Insert the sentence verbatim in the executive summary and the limitations section.",
+      "standard_reference": "Communication and safety"
+    },
+    {
+      "priority": 2,
+      "id": "J6",
+      "title": "Limitations and professional-review note",
+      "severity": "major",
+      "status": "fail",
+      "gap": "No limitations or professional-review note.",
+      "fix": "Add a limitations section naming the professional reviews required.",
+      "standard_reference": "Operating rule 10"
+    },
+    {
+      "priority": 3,
+      "id": "F11",
+      "title": "IRR and break-even handled correctly",
+      "severity": "major",
+      "status": "partial",
+      "gap": "IRR is unique (one sign change) but no basis is stated and no break-even is reported.",
+      "fix": "Use the recalc script's IRR roots; add caveats; report break-even with contribution per unit.",
+      "standard_reference": "Step 7"
+    },
+    {
+      "priority": 3,
+      "id": "F9",
+      "title": "Metric set reported",
+      "severity": "major",
+      "status": "partial",
+      "gap": "Only NPV, IRR and payback are reported; margins, break-even, minimum cash, DSCR and MIRR are absent.",
+      "fix": "Add the missing metrics from the cash-flow series.",
+      "standard_reference": "Step 7"
+    },
+    {
+      "priority": 3,
+      "id": "A4",
+      "title": "Scope defined (inside and outside)",
+      "severity": "minor",
+      "status": "fail",
+      "gap": "No in/out-of-scope statement.",
+      "fix": "Add an in/out-of-scope paragraph (e.g. land purchase excluded, taxes on dividends excluded).",
+      "standard_reference": "Step 1"
+    },
+    {
+      "priority": 3,
+      "id": "B9",
+      "title": "Evidence plan / source map across categories",
+      "severity": "minor",
+      "status": "fail",
+      "gap": "No evidence plan or source map.",
+      "fix": "Add a source map table with one row per category and the evidence status.",
+      "standard_reference": "Step 3"
+    },
+    {
+      "priority": 3,
+      "id": "C6",
+      "title": "Seasonality and geographic differences",
+      "severity": "minor",
+      "status": "fail",
+      "gap": "Seasonality and regional differences not addressed.",
+      "fix": "Add a monthly seasonality index to the revenue build or justify its absence.",
+      "standard_reference": "Step 4"
+    },
+    {
+      "priority": 3,
+      "id": "D4",
+      "title": "Quality, maintenance, logistics, staffing, governance",
+      "severity": "minor",
+      "status": "fail",
+      "gap": "No quality, maintenance, logistics, staffing or governance content.",
+      "fix": "Add operating-model paragraphs for the missing items.",
+      "standard_reference": "Step 5"
+    },
+    {
+      "priority": 3,
+      "id": "I6",
+      "title": "Re-run triggers specified",
+      "severity": "minor",
+      "status": "fail",
+      "gap": "No statement of what must be re-run when new evidence arrives.",
+      "fix": "Add a table: evidence event -> part of the model to re-run.",
+      "standard_reference": "Step 10"
+    },
+    {
+      "priority": 3,
+      "id": "J7",
+      "title": "Plain language and consistent language",
+      "severity": "minor",
+      "status": "partial",
+      "gap": "NPV, IRR and payback are used without explanation or glossary.",
+      "fix": "Add a short glossary and unify the language.",
+      "standard_reference": "Communication and safety"
+    }
+  ],
+  "warnings": [
+    "Red flags not logged that may apply (decide for each, log or ignore): RF-05 <- F10; RF-07 <- F1; RF-09 <- F16; RF-10 <- I3; RF-11 <- C5; RF-13 <- B5; RF-14 <- B4,B6; RF-15 <- A6,J6"
+  ]
+}

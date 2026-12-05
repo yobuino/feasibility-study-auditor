@@ -1,0 +1,909 @@
+{
+ "meta": {
+  "document": "weak-study.md (Sunrise Bottled Water Plant)",
+  "doc_type": "feasibility_study",
+  "tier_assessed": "standard",
+  "tier_claimed": "none",
+  "audit_date": "2026-12-03",
+  "files_reviewed": [
+   "weak-study.md"
+  ],
+  "files_not_provided": [],
+  "document_sha256": "0bb65e7708e689f70f863b5f65059844f41adfeb2a6412bef4c06c77599fa0a0",
+  "source_verification_shortfall_reason": "The document cites no sources, so there is nothing to verify (see B4)."
+ },
+ "checks": [
+  {
+   "id": "A1",
+   "status": "partial",
+   "gap": "Decision is implied ('investors go ahead') but the decision-maker, decision and decision date are not stated.",
+   "evidence": [
+    {
+     "location": "L6",
+     "quote": "We recommend that the investors go ahead."
+    }
+   ]
+  },
+  {
+   "id": "A2",
+   "status": "fail",
+   "gap": "Only geography and currency are stated; base date, horizon, implementation date and stage are missing.",
+   "evidence": [
+    {
+     "location": "L6",
+     "quote": "build a bottled water plant in Setif"
+    },
+    {
+     "location": "L24",
+     "quote": "All amounts are in DZD."
+    }
+   ],
+   "searched_for": []
+  },
+  {
+   "id": "A3",
+   "status": "fail",
+   "gap": "Brief covers product and capacity only; customers, ownership, target return, constraints, alternatives, decision date absent.",
+   "evidence": [
+    {
+     "location": "L16",
+     "quote": "The plant will produce 5,000,000 bottles per year."
+    }
+   ],
+   "searched_for": []
+  },
+  {
+   "id": "A4",
+   "status": "fail",
+   "gap": "No in/out-of-scope statement.",
+   "evidence": [],
+   "searched_for": [
+    "scope",
+    "exclusions",
+    "out of scope"
+   ]
+  },
+  {
+   "id": "A5",
+   "status": "fail",
+   "gap": "No screening of fatal constraints.",
+   "evidence": [],
+   "searched_for": [
+    "fatal",
+    "blocker",
+    "screen"
+   ]
+  },
+  {
+   "id": "A6",
+   "status": "fail",
+   "gap": "No depth tier declared and content is below even the screen-tier package.",
+   "evidence": [],
+   "searched_for": [
+    "screen",
+    "standard",
+    "full",
+    "depth"
+   ]
+  },
+  {
+   "id": "B1",
+   "status": "fail",
+   "gap": "No assumptions ledger or list of assumptions.",
+   "evidence": [],
+   "searched_for": [
+    "assumptions",
+    "ledger",
+    "register"
+   ]
+  },
+  {
+   "id": "B2",
+   "status": "fail",
+   "gap": "No classification labels anywhere.",
+   "evidence": [],
+   "searched_for": [
+    "user_input",
+    "primary_source",
+    "assumption",
+    "benchmark"
+   ]
+  },
+  {
+   "id": "B3",
+   "status": "fail",
+   "gap": "0% of sampled numbers are traceable; every decision-critical number is unsupported (see spot-check table).",
+   "evidence": [
+    {
+     "location": "L20",
+     "quote": "The Algerian bottled water market is worth 300 billion DZD."
+    }
+   ],
+   "searched_for": []
+  },
+  {
+   "id": "B4",
+   "status": "fail",
+   "gap": "No sources cited at all.",
+   "evidence": [],
+   "searched_for": [
+    "http",
+    "source",
+    "published",
+    "accessed"
+   ]
+  },
+  {
+   "id": "B5",
+   "status": "fail",
+   "gap": "No sources, so currency/locality cannot be shown; market value asserted without any source.",
+   "evidence": [],
+   "searched_for": [
+    "source",
+    "reference",
+    "statistics"
+   ]
+  },
+  {
+   "id": "B6",
+   "status": "fail",
+   "gap": "No cross-checking of any estimate.",
+   "evidence": [],
+   "searched_for": [
+    "triangulat",
+    "second source",
+    "cross-check"
+   ]
+  },
+  {
+   "id": "B7",
+   "status": "fail",
+   "gap": "No evidence cut-off date.",
+   "evidence": [],
+   "searched_for": [
+    "cut-off",
+    "as of",
+    "date"
+   ]
+  },
+  {
+   "id": "B8",
+   "status": "fail",
+   "gap": "No input-gap register; unknowns are silently filled with numbers.",
+   "evidence": [],
+   "searched_for": [
+    "gap",
+    "not provided",
+    "assumed"
+   ]
+  },
+  {
+   "id": "B9",
+   "status": "fail",
+   "gap": "No evidence plan or source map.",
+   "evidence": [],
+   "searched_for": [
+    "source map",
+    "evidence plan"
+   ]
+  },
+  {
+   "id": "B10",
+   "status": "fail",
+   "gap": "Decision-critical claims (market worth, 40% share, permits obtained) have no source and are not labelled as assumptions.",
+   "evidence": [
+    {
+     "location": "L16",
+     "quote": "our market share will reach 40% in year 2"
+    },
+    {
+     "location": "L6",
+     "quote": "All permits have been obtained"
+    }
+   ],
+   "searched_for": []
+  },
+  {
+   "id": "C1",
+   "status": "fail",
+   "gap": "Market size asserted with no boundaries or definition.",
+   "evidence": [
+    {
+     "location": "L20",
+     "quote": "The Algerian bottled water market is worth 300 billion DZD."
+    }
+   ],
+   "searched_for": []
+  },
+  {
+   "id": "C2",
+   "status": "fail",
+   "gap": "Headline market number only.",
+   "evidence": [],
+   "searched_for": [
+    "top-down",
+    "bottom-up",
+    "triangulation"
+   ]
+  },
+  {
+   "id": "C3",
+   "status": "fail",
+   "gap": "No segmentation or price evidence; brand appeal asserted.",
+   "evidence": [
+    {
+     "location": "L20",
+     "quote": "Customers love our brand."
+    }
+   ],
+   "searched_for": []
+  },
+  {
+   "id": "C4",
+   "status": "fail",
+   "gap": "No competitor analysis; 'limited competition' is asserted.",
+   "evidence": [
+    {
+     "location": "L20",
+     "quote": "Competition is limited."
+    }
+   ],
+   "searched_for": []
+  },
+  {
+   "id": "C5",
+   "status": "fail",
+   "gap": "40% share in year 2 asserted with no test against competitor capacity or demand.",
+   "evidence": [
+    {
+     "location": "L16",
+     "quote": "our market share will reach 40% in year 2"
+    }
+   ],
+   "searched_for": []
+  },
+  {
+   "id": "C6",
+   "status": "fail",
+   "gap": "Seasonality and regional differences not addressed.",
+   "evidence": [],
+   "searched_for": [
+    "seasonal",
+    "regional"
+   ]
+  },
+  {
+   "id": "D1",
+   "status": "fail",
+   "gap": "Only product, annual output and capacity appear; site, process, technology, utilities, raw materials, suppliers absent.",
+   "evidence": [
+    {
+     "location": "L16",
+     "quote": "Capacity is 5,000,000 bottles."
+    }
+   ],
+   "searched_for": []
+  },
+  {
+   "id": "D2",
+   "status": "fail",
+   "gap": "Capacity is set equal to production; no bottleneck or conversion to saleable output.",
+   "evidence": [
+    {
+     "location": "L16",
+     "quote": "Capacity is 5,000,000 bottles."
+    }
+   ],
+   "searched_for": []
+  },
+  {
+   "id": "D3",
+   "status": "fail",
+   "gap": "No implementation schedule, ramp-up or dependencies.",
+   "evidence": [],
+   "searched_for": [
+    "schedule",
+    "ramp",
+    "milestone"
+   ]
+  },
+  {
+   "id": "D4",
+   "status": "fail",
+   "gap": "No quality, maintenance, logistics, staffing or governance content.",
+   "evidence": [],
+   "searched_for": [
+    "staff",
+    "maintenance",
+    "logistics",
+    "quality"
+   ]
+  },
+  {
+   "id": "D5",
+   "status": "not_applicable",
+   "na_reason": "Bottled water plant; the document describes no digital component."
+  },
+  {
+   "id": "E1",
+   "status": "fail",
+   "gap": "No licence, permit, zoning or standards inventory.",
+   "evidence": [],
+   "searched_for": [
+    "licence",
+    "permit",
+    "zoning",
+    "registration"
+   ]
+  },
+  {
+   "id": "E2",
+   "status": "fail",
+   "gap": "No environmental, safety or social content.",
+   "evidence": [],
+   "searched_for": [
+    "environment",
+    "waste",
+    "safety",
+    "community"
+   ]
+  },
+  {
+   "id": "E3",
+   "status": "fail",
+   "gap": "Blanket compliance claims with no source or confirmation.",
+   "evidence": [
+    {
+     "location": "L6",
+     "quote": "All permits have been obtained and the plant is fully compliant with all regulations."
+    }
+   ],
+   "searched_for": []
+  },
+  {
+   "id": "E4",
+   "status": "fail",
+   "gap": "No obligations identified, so none traced to costs, schedule or risks.",
+   "evidence": [],
+   "searched_for": [
+    "permit",
+    "licence",
+    "environmental"
+   ]
+  },
+  {
+   "id": "F1",
+   "status": "fail",
+   "gap": "Nominal/real basis and inflation never stated.",
+   "evidence": [],
+   "searched_for": [
+    "nominal",
+    "real",
+    "inflation"
+   ]
+  },
+  {
+   "id": "F2",
+   "status": "fail",
+   "gap": "Only currency and a bank loan amount appear; tax, VAT, FX, depreciation, financing terms and working-capital treatment are missing.",
+   "evidence": [
+    {
+     "location": "L35",
+     "quote": "bank loan 30,000,000 DZD"
+    }
+   ],
+   "searched_for": []
+  },
+  {
+   "id": "F3",
+   "status": "fail",
+   "gap": "Annual-only projection with no monthly build/ramp-up.",
+   "evidence": [
+    {
+     "location": "L24",
+     "quote": "The projections are annual."
+    }
+   ],
+   "searched_for": []
+  },
+  {
+   "id": "F4",
+   "status": "fail",
+   "gap": "Sources (90M) do not equal uses (105M); no itemised startup costs beyond three lines, no contingency, no funding gap statement.",
+   "evidence": [
+    {
+     "location": "L35",
+     "quote": "Sources of funds: equity 60,000,000 DZD and bank loan 30,000,000 DZD."
+    }
+   ],
+   "searched_for": []
+  },
+  {
+   "id": "F5",
+   "status": "fail",
+   "gap": "No revenue drivers, ramp, seasonality or collection timing; only net cash flows shown.",
+   "evidence": [],
+   "searched_for": [
+    "price",
+    "volume",
+    "revenue",
+    "collection"
+   ]
+  },
+  {
+   "id": "F6",
+   "status": "fail",
+   "gap": "No cost build (variable/fixed, staffing, maintenance, marketing, insurance).",
+   "evidence": [],
+   "searched_for": [
+    "cost",
+    "fixed",
+    "variable",
+    "staff"
+   ]
+  },
+  {
+   "id": "F7",
+   "status": "fail",
+   "gap": "Only a working-capital use of funds; no tax, replacement capex or closure costs.",
+   "evidence": [
+    {
+     "location": "L35",
+     "quote": "working capital 10,000,000 DZD"
+    }
+   ],
+   "searched_for": []
+  },
+  {
+   "id": "F8",
+   "status": "partial",
+   "gap": "Only a net cash-flow series is given; no income statement and no debt schedule although a bank loan exists.",
+   "evidence": [
+    {
+     "location": "L26",
+     "quote": "| Year | Cash flow (DZD) |"
+    }
+   ]
+  },
+  {
+   "id": "F9",
+   "status": "partial",
+   "gap": "Only NPV, IRR and payback are reported; margins, break-even, minimum cash, DSCR and MIRR are absent.",
+   "evidence": [
+    {
+     "location": "L10",
+     "quote": "| NPV | 48,500,000 DZD |"
+    }
+   ]
+  },
+  {
+   "id": "F10",
+   "status": "fail",
+   "gap": "Rate stated (12%) but no basis, derivation or period conversion; reported NPV does not reproduce from it.",
+   "evidence": [
+    {
+     "location": "L24",
+     "quote": "The discount rate is 12%."
+    }
+   ],
+   "searched_for": []
+  },
+  {
+   "id": "F11",
+   "status": "partial",
+   "gap": "IRR is unique (one sign change) but no basis is stated and no break-even is reported.",
+   "evidence": [
+    {
+     "location": "L11-12",
+     "quote": "IRR | 28% | | Payback | 2.5 years"
+    }
+   ]
+  },
+  {
+   "id": "F12",
+   "status": "fail",
+   "gap": "Reconciliation fails: sources of funds (90M) differ from uses (105M); the initial outflow (100M) matches neither.",
+   "evidence": [
+    {
+     "location": "L35",
+     "quote": "Uses of funds: equipment 70,000,000 DZD, building 25,000,000 DZD and working capital 10,000,000 DZD."
+    }
+   ],
+   "searched_for": []
+  },
+  {
+   "id": "F13",
+   "status": "fail",
+   "gap": "NPV, IRR and payback all differ from the independent recalculation (40.8M vs 48.5M; 25.0% vs 28%; 3.0 vs 2.5 years).",
+   "evidence": [
+    {
+     "location": "L10",
+     "quote": "| NPV | 48,500,000 DZD |"
+    },
+    {
+     "location": "L12",
+     "quote": "| Payback | 2.5 years |"
+    }
+   ],
+   "searched_for": []
+  },
+  {
+   "id": "F14",
+   "status": "not_applicable",
+   "na_reason": "The document makes no economic or social benefit claims."
+  },
+  {
+   "id": "F15",
+   "status": "fail",
+   "gap": "No model checks or warnings section; the unbalanced sources/uses and metric mismatches are not flagged.",
+   "evidence": [],
+   "searched_for": [
+    "warnings",
+    "model checks",
+    "limitations"
+   ]
+  },
+  {
+   "id": "F16",
+   "status": "fail",
+   "gap": "Terminal or residual value treatment not stated.",
+   "evidence": [],
+   "searched_for": [
+    "terminal",
+    "residual",
+    "salvage"
+   ]
+  },
+  {
+   "id": "G1",
+   "status": "fail",
+   "gap": "A single forecast; no conservative or upside case.",
+   "evidence": [
+    {
+     "location": "L6",
+     "quote": "will definitely return 35% per year"
+    }
+   ],
+   "searched_for": []
+  },
+  {
+   "id": "G2",
+   "status": "fail",
+   "gap": "No scenario narratives.",
+   "evidence": [],
+   "searched_for": [
+    "scenario",
+    "narrative"
+   ]
+  },
+  {
+   "id": "G3",
+   "status": "fail",
+   "gap": "No sensitivity analysis.",
+   "evidence": [],
+   "searched_for": [
+    "sensitivity",
+    "what-if"
+   ]
+  },
+  {
+   "id": "G4",
+   "status": "fail",
+   "gap": "No one-way sensitivities or thresholds.",
+   "evidence": [],
+   "searched_for": [
+    "sensitivity",
+    "threshold",
+    "break-even"
+   ]
+  },
+  {
+   "id": "G5",
+   "status": "fail",
+   "gap": "Risks named in one sentence; no probability, impact, owner, mitigation, residual risk or trigger.",
+   "evidence": [
+    {
+     "location": "L39",
+     "quote": "The main risks are competition and water supply."
+    }
+   ],
+   "searched_for": []
+  },
+  {
+   "id": "I1",
+   "status": "partial",
+   "gap": "Recommendation maps to 'proceed' but uses non-standard wording and attaches no conditions.",
+   "evidence": [
+    {
+     "location": "L43",
+     "quote": "Investors should invest now."
+    }
+   ]
+  },
+  {
+   "id": "I2",
+   "status": "fail",
+   "gap": "No thresholds or conditions that would change the decision.",
+   "evidence": [],
+   "searched_for": [
+    "threshold",
+    "condition",
+    "subject to"
+   ]
+  },
+  {
+   "id": "I3",
+   "status": "fail",
+   "gap": "Unconditional recommendation resting on a 35% return claim that contradicts the document's own IRR of 28%.",
+   "evidence": [
+    {
+     "location": "L6",
+     "quote": "will definitely return 35% per year"
+    },
+    {
+     "location": "L11-12",
+     "quote": "IRR | 28% | | Payback | 2.5 years"
+    }
+   ],
+   "searched_for": []
+  },
+  {
+   "id": "I4",
+   "status": "fail",
+   "gap": "No conditions precedent, validation experiments, approvals or funding milestones.",
+   "evidence": [],
+   "searched_for": [
+    "conditions precedent",
+    "validation",
+    "approval"
+   ]
+  },
+  {
+   "id": "I5",
+   "status": "fail",
+   "gap": "No 30/60/90-day plan.",
+   "evidence": [],
+   "searched_for": [
+    "30",
+    "60",
+    "90",
+    "next steps"
+   ]
+  },
+  {
+   "id": "I6",
+   "status": "fail",
+   "gap": "No statement of what must be re-run when new evidence arrives.",
+   "evidence": [],
+   "searched_for": [
+    "re-run",
+    "update",
+    "new evidence"
+   ]
+  },
+  {
+   "id": "J1",
+   "status": "pass",
+   "evidence": [
+    {
+     "location": "L6",
+     "quote": "We recommend that the investors go ahead."
+    },
+    {
+     "location": "L10",
+     "quote": "| NPV | 48,500,000 DZD |"
+    }
+   ],
+   "note": "Summary has a recommendation and a KPI table, though without funding need or minimum cash."
+  },
+  {
+   "id": "J2",
+   "status": "fail",
+   "gap": "No appendices (assumptions, monthly outputs, sources, calculations, risks, sensitivity).",
+   "evidence": [],
+   "searched_for": [
+    "appendix",
+    "annex"
+   ]
+  },
+  {
+   "id": "J5",
+   "status": "fail",
+   "gap": "No decision-support disclaimer.",
+   "evidence": [],
+   "searched_for": [
+    "decision support",
+    "not investment",
+    "advice"
+   ]
+  },
+  {
+   "id": "J6",
+   "status": "fail",
+   "gap": "No limitations or professional-review note.",
+   "evidence": [],
+   "searched_for": [
+    "limitations",
+    "qualified",
+    "professional review"
+   ]
+  },
+  {
+   "id": "J7",
+   "status": "partial",
+   "gap": "NPV, IRR and payback are used without explanation or glossary.",
+   "evidence": [
+    {
+     "location": "L10",
+     "quote": "| NPV | 48,500,000 DZD |"
+    }
+   ]
+  },
+  {
+   "id": "J8",
+   "status": "fail",
+   "gap": "Guarantee and certainty language in the executive summary.",
+   "evidence": [
+    {
+     "location": "L6",
+     "quote": "The project is a guaranteed success: it is risk-free and will definitely return 35% per year."
+    }
+   ],
+   "searched_for": []
+  },
+  {
+   "id": "J9",
+   "status": "pass",
+   "evidence": [],
+   "searched_for": [
+    "password",
+    "api key",
+    "IBAN",
+    "passport",
+    "personal identifiers"
+   ],
+   "note": "No credentials or personal data found."
+  }
+ ],
+ "red_flags": [
+  {
+   "id": "RF-01",
+   "confirmed": true,
+   "location": "L6",
+   "quote": "it is risk-free and will definitely return 35% per year",
+   "explanation": "Certainty and guarantee language in the executive summary."
+  },
+  {
+   "id": "RF-02",
+   "confirmed": true,
+   "location": "L6",
+   "quote": "will definitely return 35% per year",
+   "explanation": "A single forecast is presented as the expected outcome with no scenarios."
+  },
+  {
+   "id": "RF-03",
+   "confirmed": true,
+   "source_artifact": "recalc_result.json",
+   "explanation": "Sources of funds total 90M DZD but uses total 105M DZD."
+  },
+  {
+   "id": "RF-04",
+   "confirmed": true,
+   "source_artifact": "recalc_result.json",
+   "explanation": "NPV, IRR and payback all fall outside tolerance of the independent recalculation."
+  },
+  {
+   "id": "RF-06",
+   "confirmed": true,
+   "location": "L16",
+   "quote": "our market share will reach 40% in year 2",
+   "explanation": "Market share and market value are presented as facts with no source or assumption label."
+  },
+  {
+   "id": "RF-08",
+   "confirmed": true,
+   "location": "L6",
+   "quote": "All permits have been obtained and the plant is fully compliant with all regulations.",
+   "explanation": "Blanket permit and compliance claim with no source or confirmation."
+  }
+ ],
+ "number_spot_check": [
+  {
+   "value": "300 billion DZD",
+   "location": "L20",
+   "claimed_label": "none",
+   "verdict": "unsupported",
+   "decision_critical": true,
+   "note": "No source or label anywhere in the document."
+  },
+  {
+   "value": "40% in year 2",
+   "location": "L16",
+   "claimed_label": "none",
+   "verdict": "unsupported",
+   "decision_critical": true,
+   "note": "No source or label anywhere in the document."
+  },
+  {
+   "value": "5,000,000 bottles per year",
+   "location": "L16",
+   "claimed_label": "none",
+   "verdict": "unsupported",
+   "decision_critical": true,
+   "note": "No source or label anywhere in the document."
+  },
+  {
+   "value": "12%",
+   "location": "L24",
+   "claimed_label": "none",
+   "verdict": "unsupported",
+   "decision_critical": true,
+   "note": "No source or label anywhere in the document."
+  },
+  {
+   "value": "35% per year",
+   "location": "L6",
+   "claimed_label": "none",
+   "verdict": "unsupported",
+   "decision_critical": true,
+   "note": "No source or label anywhere in the document."
+  },
+  {
+   "value": "-100,000,000",
+   "location": "L28",
+   "claimed_label": "none",
+   "verdict": "unsupported",
+   "decision_critical": true,
+   "note": "No source or label anywhere in the document."
+  },
+  {
+   "value": "60,000,000 DZD",
+   "location": "L35",
+   "claimed_label": "none",
+   "verdict": "unsupported",
+   "decision_critical": false,
+   "note": "No source or label anywhere in the document."
+  },
+  {
+   "value": "30,000,000 DZD",
+   "location": "L35",
+   "claimed_label": "none",
+   "verdict": "unsupported",
+   "decision_critical": false,
+   "note": "No source or label anywhere in the document."
+  },
+  {
+   "value": "70,000,000 DZD",
+   "location": "L35",
+   "claimed_label": "none",
+   "verdict": "unsupported",
+   "decision_critical": false,
+   "note": "No source or label anywhere in the document."
+  },
+  {
+   "value": "48,500,000 DZD",
+   "location": "L10",
+   "claimed_label": "none",
+   "verdict": "unsupported",
+   "decision_critical": true,
+   "note": "No source or label anywhere in the document."
+  },
+  {
+   "value": "2.5 years",
+   "location": "L12",
+   "claimed_label": "none",
+   "verdict": "unsupported",
+   "decision_critical": true,
+   "note": "No source or label anywhere in the document."
+  },
+  {
+   "value": "28%",
+   "location": "L11",
+   "claimed_label": "none",
+   "verdict": "unsupported",
+   "decision_critical": true,
+   "note": "No source or label anywhere in the document."
+  }
+ ],
+ "source_verification": []
+}

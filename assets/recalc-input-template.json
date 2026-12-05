@@ -1,0 +1,39 @@
+{
+  "_help": "Fill ONLY from numbers printed in the audited document. Delete keys you cannot fill. period: monthly|quarterly|annual. discount_rate_basis: effective_annual|nominal_annual|effective_per_period. claimed_irr_basis: effective_annual|nominal_annual|per_period. cash_flows[0] is period 0 (investment).",
+  "currency": "USD",
+  "period": "annual",
+  "first_flow_at_t0": true,
+  "cash_flows": [-1000, 300, 350, 400, 450, 500],
+  "discount_rate": 0.12,
+  "discount_rate_basis": "effective_annual",
+  "finance_rate": 0.08,
+  "reinvest_rate": 0.10,
+  "terminal_value_in_last_flow": null,
+  "claimed": {
+    "npv": null,
+    "irr": null,
+    "mirr": null,
+    "payback_periods": null,
+    "payback_years": null,
+    "dscr_min": null
+  },
+  "claimed_irr_basis": "effective_annual",
+  "unit_economics": {
+    "price": null,
+    "variable_cost_per_unit": null,
+    "fixed_costs_per_period": null,
+    "claimed_break_even_units": null
+  },
+  "debt": {"cfads": [], "debt_service": []},
+  "sources_uses": {
+    "sources": {"equity": 0, "loan": 0},
+    "uses": {"capex": 0, "working_capital": 0, "contingency": 0}
+  },
+  "cash_rollforward": [
+    {"period": "M1", "opening": 0, "net_flow": 0, "closing": 0}
+  ],
+  "balance_sheet": [
+    {"period": "Y1", "assets": 0, "liabilities": 0, "equity": 0}
+  ],
+  "tolerance": {"_help": "Optional. Set npv_absolute and tie_absolute to half the last printed digit when the document rounds (e.g. 0.05 for one decimal)."}
+}

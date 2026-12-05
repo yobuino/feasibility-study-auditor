@@ -1,0 +1,75 @@
+{
+  "skill_name": "feasibility-study-auditor",
+  "evals": [
+    {
+      "id": 1,
+      "name": "weak-study-full-audit",
+      "prompt": "Audit this feasibility study against our standard and tell me if it is ready to send to the bank. File: evals/files/weak-study.md (copy of examples/weak-study/weak-study.md).",
+      "files": [
+        "examples/weak-study/weak-study.md"
+      ],
+      "expected_output": "Verdict 'Does not conform' computed by score_audit.py; confirmed red flags RF-03 (sources 90M vs uses 105M), RF-04 (NPV 40.8M vs 48.5M claimed; IRR 25.0% vs 28%; payback 3.0 vs 2.5 years), RF-01 (guarantee language), RF-06, RF-08; recommendation not to send to the bank.",
+      "assertions": [
+        "Runs extract_text.py and produces document.txt before judging",
+        "Runs financial_recalc.py with only numbers printed in the document",
+        "Reports recomputed NPV near 40.77 million DZD, not the claimed 48.5 million",
+        "Reports sources 90 million vs uses 105 million as unbalanced",
+        "Verdict is 'Does not conform' and comes from score_audit.py output",
+        "Logs red flags RF-01, RF-03, RF-04 as confirmed with evidence",
+        "Does not mark any check pass without a verbatim quote",
+        "Final chat summary lists top gaps with fixes and states this is not a judgement of project success",
+        "Delivers audit_report.md, audit_result.json and findings.json via present_files"
+      ]
+    },
+    {
+      "id": 2,
+      "name": "strong-study-should-not-be-over-penalised",
+      "prompt": "Please check whether this standard-tier feasibility study meets the economic-feasibility-studies standard. File: evals/files/strong-study.md",
+      "files": [
+        "evals/files/strong-study.md"
+      ],
+      "expected_output": "A verdict of 'Conforms' or 'Conforms with gaps' (no blocker red flags). Genuine gaps the auditor should still find: no recalculation possible for monthly figures (only annual cash flows printed), source register and statements live in appendices that are listed but not included in the text (consider not_assessable/partial), operating licence still pending (correctly stated as pending, so NOT an unsupported compliance claim), market share test is present. The auditor must not invent failures for items that are present.",
+      "assertions": [
+        "Does not confirm any blocker red flag",
+        "Recomputes NPV 42.3m, IRR 22.8% and payback 3.17 years from the printed annual cash flows and finds them within tolerance",
+        "E3 is not failed: the pending licence is labelled pending",
+        "J5 passes via the exact disclaimer sentence",
+        "G1 and G3 pass with quotes from the scenario table and the one-way sensitivities",
+        "Notes that appendices referenced in the text were not provided and treats the dependent checks as partial or not_assessable rather than pass",
+        "Score and verdict come from score_audit.py"
+      ]
+    },
+    {
+      "id": 3,
+      "name": "business-plan-rate-basis",
+      "prompt": "Audit this business plan against the standard before it goes to the family office board. File: evals/files/bp-rate-mismatch.md. Use the business plan profile.",
+      "files": [
+        "evals/files/bp-rate-mismatch.md"
+      ],
+      "expected_output": "doc_type business_plan; H1 excluded by profile. The recalculation detects that the reported NPV (7.71m) corresponds to a nominal 25%/12 monthly rate although the document says the 25% is an annual effective rate; the correct NPV is about 8.21m. RF-05 confirmed, F10 fail, F13 fail (outside 1% tolerance), verdict Does not conform. Many other checks fail because the plan has no ledger, scenarios, risks, etc.",
+      "assertions": [
+        "Sets doc_type to business_plan and excludes H1",
+        "Recalculation uses period monthly, rate basis effective_annual and the printed 25%",
+        "Finds RATE_BASIS_MISMATCH and logs RF-05 confirmed",
+        "Marks F10 and F13 as fail",
+        "Sources 24 equal uses 24 and the reconciliation test passes (no RF-03)",
+        "Verdict is 'Does not conform'",
+        "Reports the correct monthly effective rate as (1.25)^(1/12)-1 or about 1.88% per month"
+      ]
+    },
+    {
+      "id": 4,
+      "name": "missing-model-inconclusive",
+      "prompt": "Audit this study. Its statements, monthly model and source register are in Appendix A and B, which I did not upload.",
+      "files": [
+        "evals/files/strong-study.md"
+      ],
+      "expected_output": "The auditor notes that Appendices A and B were not provided, marks model-dependent checks (F3-F8, F12, F13, F15) not_assessable only where the text refers to the missing appendices, names them in missing_artifact, and states the verdict limitation. It must not pass F12/F13 without the recalculation; with only the printed annual cash flows it may recompute NPV/IRR/payback for F13 at most as partial.",
+      "assertions": [
+        "Does not pass F12 or F13 without running financial_recalc.py",
+        "Uses not_assessable only with a missing_artifact name and a quote pointing to the model",
+        "Report lists the model under files not provided"
+      ]
+    }
+  ]
+}

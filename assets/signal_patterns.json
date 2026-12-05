@@ -1,0 +1,775 @@
+{
+ "version": "1.0.0",
+ "note": "Regex detectors are LEADS for navigation, never verdicts. Patterns are case-insensitive; English and French terms included. Add your own terms here (e.g. Arabic) without changing code.",
+ "signals": {
+  "decision_statement": {
+   "description": "Decision / decision-maker language",
+   "patterns": [
+    "\\b(decision|decide|go\\s*/\\s*no[- ]?go|investment committee|steering committee|board of directors|decision[- ]maker|lender|investor)\\b",
+    "\\b(décision|décideur|comité d.investissement|conseil d.administration|bailleur|prêteur)\\b"
+   ]
+  },
+  "geography": {
+   "description": "Geography / location",
+   "patterns": [
+    "\\b(country|region|city|province|wilaya|located in|site location|geograph\\w+)\\b",
+    "\\b(pays|région|ville|wilaya|localisation|situé à|implanté)\\b"
+   ]
+  },
+  "currency": {
+   "description": "Currency",
+   "patterns": [
+    "\\b(USD|EUR|DZD|DA|GBP|SAR|AED|MAD|TND|EGP|XOF|currency|dinars?|dollars?|euros?)\\b|[$€£]",
+    "\\b(devise|monnaie)\\b"
+   ]
+  },
+  "base_date": {
+   "description": "Base date / base year",
+   "patterns": [
+    "\\b(base (date|year)|as[- ]of|valuation date|constant prices|prices (are )?(as of|in))\\b",
+    "\\b(année de base|date de référence|prix constants|date de valorisation)\\b"
+   ]
+  },
+  "horizon": {
+   "description": "Study horizon",
+   "patterns": [
+    "\\b(study|project|forecast|planning|analysis)\\s+horizon\\b|\\b\\d{1,2}[- ]year\\s+(horizon|forecast|projection|period|plan)\\b|\\bover\\s+\\d{1,2}\\s+years\\b",
+    "\\b(horizon (d.étude|du projet|de projection)|sur \\d{1,2} ans|projection sur)\\b"
+   ]
+  },
+  "implementation_date": {
+   "description": "Implementation / launch date",
+   "patterns": [
+    "\\b(implementation (date|schedule|plan)|start of (construction|operations)|launch date|go[- ]live|commissioning|opening date|start[- ]up date)\\b",
+    "\\b(date de (lancement|démarrage|mise en service)|calendrier de mise en œuvre|démarrage de l.exploitation)\\b"
+   ]
+  },
+  "project_stage": {
+   "description": "Project stage",
+   "patterns": [
+    "\\b(pre-?feasibility|concept stage|screening|feasibility stage|detailed design|pilot stage|project stage|bankable)\\b",
+    "\\b(pré-?faisabilité|phase de (conception|faisabilité)|stade du projet)\\b"
+   ]
+  },
+  "depth_tier": {
+   "description": "Depth tier / due diligence claim",
+   "patterns": [
+    "\\b(screen(ing)?[- ](level|tier|depth)|standard[- ](level|tier|depth)|full[- ](level|tier|depth)|due[- ]diligence|bankable|lender[- ]ready|investor[- ]ready)\\b",
+    "\\b(niveau de détail|due diligence|diligence raisonnable)\\b"
+   ]
+  },
+  "scope": {
+   "description": "Scope statements",
+   "patterns": [
+    "\\b(in[- ]scope|out[- ]of[- ]scope|scope of (the )?(study|analysis|work)|exclusions?|excluded from)\\b",
+    "\\b(périmètre|hors périmètre|exclusions?|champ de l.étude)\\b"
+   ]
+  },
+  "fatal_screen": {
+   "description": "Fatal-constraint screening",
+   "patterns": [
+    "\\b(fatal|knock-?out|showstopper|deal[- ]?breaker|blockers?|preliminary screen|go/no-go gate|red flags?)\\b",
+    "\\b(critères? éliminatoires?|point bloquant|pré-?sélection|filtre préliminaire)\\b"
+   ]
+  },
+  "ledger": {
+   "description": "Assumptions ledger",
+   "patterns": [
+    "\\b(assumptions?\\s+(ledger|register|log|table|schedule|sheet)|register of assumptions|list of assumptions|key assumptions)\\b",
+    "\\b(registre des hypothèses|tableau des hypothèses|liste des hypothèses|hypothèses (clés|principales))\\b"
+   ]
+  },
+  "label_user_input": {
+   "description": "Label 'user_input'",
+   "patterns": [
+    "user[_ ]input"
+   ]
+  },
+  "label_primary_source": {
+   "description": "Label 'primary_source'",
+   "patterns": [
+    "primary[_ ]source"
+   ]
+  },
+  "label_secondary_source": {
+   "description": "Label 'secondary_source'",
+   "patterns": [
+    "secondary[_ ]source"
+   ]
+  },
+  "label_benchmark": {
+   "description": "Label 'benchmark'",
+   "patterns": [
+    "\\bbenchmark(s|ed)?\\b"
+   ]
+  },
+  "label_assumption": {
+   "description": "Label 'assumption'",
+   "patterns": [
+    "\\b(label(l)?ed|type|status)\\s*[:=|]?\\s*assumption\\b|\\bassumption\\b"
+   ]
+  },
+  "label_calculated": {
+   "description": "Label 'calculated'",
+   "patterns": [
+    "\\bcalculated\\b|\\bcomputed\\b|\\bderived\\b"
+   ]
+  },
+  "source_url": {
+   "description": "URLs",
+   "patterns": [
+    "https?://[^\\s)>\\]]+",
+    "\\bwww\\.[^\\s)>\\]]+"
+   ]
+  },
+  "source_access_date": {
+   "description": "Access date",
+   "patterns": [
+    "\\b(accessed|retrieved|access(ed)? date|date accessed|consulted on)\\b",
+    "\\b(consulté le|date de consultation|accédé le)\\b"
+   ]
+  },
+  "source_published": {
+   "description": "Publication / as-of date",
+   "patterns": [
+    "\\b(published|publication date|as[- ]of|last updated|release date|edition)\\b",
+    "\\b(publié|date de publication|mis à jour|édition)\\b"
+   ]
+  },
+  "source_reliability": {
+   "description": "Reliability rating",
+   "patterns": [
+    "\\b(reliab\\w+|credib\\w+|confidence level|quality rating|source quality)\\b",
+    "\\b(fiabilité|crédibilité|niveau de confiance)\\b"
+   ]
+  },
+  "cutoff": {
+   "description": "Evidence cut-off",
+   "patterns": [
+    "\\b(evidence |data |information )?(cut-?off|as of|up to|collected until|valid until)\\b.{0,40}\\b(20\\d\\d|\\d{1,2}[/.-]\\d{1,2}[/.-]\\d{2,4})",
+    "\\b(date d.arrêt|données (arrêtées|à jour) (au|jusqu))"
+   ]
+  },
+  "gap_register": {
+   "description": "Input-gap register",
+   "patterns": [
+    "\\b(input[- ]gap|data gap|evidence gap|missing (inputs?|data|information)|gap register|information gaps?)\\b",
+    "\\b(lacunes? (de données|d.information)|données manquantes|registre des (lacunes|écarts))\\b"
+   ]
+  },
+  "gap_vocab": {
+   "description": "Status vocabulary",
+   "patterns": [
+    "\\b(not provided|not found|not applicable|n/a|assumed)\\b",
+    "\\b(non fourni|non trouvé|non applicable|supposé|hypothèse retenue)\\b"
+   ]
+  },
+  "source_map": {
+   "description": "Evidence plan / source map",
+   "patterns": [
+    "\\b(source map|evidence plan|data sources? (plan|map|table)|sources? of evidence)\\b",
+    "\\b(plan de collecte|carte des sources|sources de données)\\b"
+   ]
+  },
+  "commitments": {
+   "description": "Investor / lender / offtake commitments",
+   "patterns": [
+    "\\b(letter of intent|LOI|term sheet|commitment letter|offtake|memorandum of understanding|MoU|committed (funding|capital)|investor commitments?|signed contract)\\b",
+    "\\b(lettre d.intention|protocole d.accord|engagement (ferme|de financement)|contrat signé)\\b"
+   ]
+  },
+  "quotes": {
+   "description": "Supplier / vendor quotes",
+   "patterns": [
+    "\\b(supplier quote|vendor quote|quotation|price quote|quoted by|pro[- ]?forma invoice|supplier offer|tender)\\b",
+    "\\b(devis|offre fournisseur|facture pro-?forma|appel d.offres)\\b"
+   ]
+  },
+  "labels_any": {
+   "description": "Any of the six labels (derived in code)",
+   "patterns": [
+    "user[_ ]input|primary[_ ]source|secondary[_ ]source"
+   ]
+  },
+  "tam": {
+   "description": "TAM/SAM/SOM",
+   "patterns": [
+    "\\b(TAM|SAM|SOM|total addressable|serviceable (available|addressable)|obtainable market)\\b",
+    "\\b(marché (total|adressable|accessible|cible))\\b"
+   ]
+  },
+  "market_size": {
+   "description": "Market size",
+   "patterns": [
+    "\\bmarket (size|volume|value|potential|demand)\\b|\\bsize of the market\\b",
+    "\\b(taille du marché|volume du marché|potentiel du marché|demande du marché)\\b"
+   ]
+  },
+  "topdown": {
+   "description": "Top-down",
+   "patterns": [
+    "top[- ]?down",
+    "approche descendante"
+   ]
+  },
+  "bottomup": {
+   "description": "Bottom-up",
+   "patterns": [
+    "bottom[- ]?up",
+    "approche ascendante"
+   ]
+  },
+  "triangulation": {
+   "description": "Triangulation / cross-check",
+   "patterns": [
+    "\\b(triangulat\\w+|cross[- ]?check\\w*|cross[- ]?valid\\w+|second source|independent source|corroborat\\w+)\\b",
+    "\\b(triangulation|recoupement|recouper|source indépendante|corrobor\\w+)\\b"
+   ]
+  },
+  "segmentation": {
+   "description": "Customer segmentation",
+   "patterns": [
+    "\\b(segment\\w*|customer (groups?|profiles?|personas?)|target (customers?|market))\\b",
+    "\\b(segment\\w*|clientèle cible|profils? clients?|cible)\\b"
+   ]
+  },
+  "wtp": {
+   "description": "Willingness to pay",
+   "patterns": [
+    "\\b(willingness[- ]to[- ]pay|WTP|price sensitivity|van westendorp|survey|questionnaire|price test|pilot (sales|test))\\b",
+    "\\b(consentement à payer|sensibilité (au|aux) prix|enquête|sondage|test de prix)\\b"
+   ]
+  },
+  "competitors": {
+   "description": "Competitors / substitutes",
+   "patterns": [
+    "\\b(competitors?|competition|substitutes?|incumbents?|market leaders?|rivals?|competitive landscape)\\b",
+    "\\b(concurren\\w+|substituts?|acteurs en place|paysage concurrentiel)\\b"
+   ]
+  },
+  "market_share": {
+   "description": "Market share",
+   "patterns": [
+    "\\b(market share|share of (the )?market|penetration (rate)?)\\b",
+    "\\b(part de marché|taux de pénétration)\\b"
+   ]
+  },
+  "seasonality": {
+   "description": "Seasonality",
+   "patterns": [
+    "\\bseasonal\\w*\\b",
+    "\\b(saisonnal\\w+|saisonnier\\w*)\\b"
+   ]
+  },
+  "capacity": {
+   "description": "Capacity",
+   "patterns": [
+    "\\b(capacity|nameplate|installed capacity|throughput|output per)\\b",
+    "\\b(capacité|capacité installée|production annuelle)\\b"
+   ]
+  },
+  "equipment": {
+   "description": "Equipment / technology",
+   "patterns": [
+    "\\b(equipment|machinery|technology|plant and machinery|production line)\\b",
+    "\\b(équipements?|machines?|technologie|ligne de production)\\b"
+   ]
+  },
+  "utilities_inputs": {
+   "description": "Utilities / raw materials / suppliers",
+   "patterns": [
+    "\\b(utilities|electricity|water supply|raw materials?|suppliers?|feedstock|inputs?)\\b",
+    "\\b(utilités|électricité|eau|matières premières?|fournisseurs?|intrants)\\b"
+   ]
+  },
+  "bottleneck": {
+   "description": "Bottleneck",
+   "patterns": [
+    "\\b(bottleneck|binding constraint|limiting (resource|factor)|critical resource|constraint resource)\\b",
+    "\\b(goulot d.étranglement|facteur limitant|ressource critique)\\b"
+   ]
+  },
+  "utilisation": {
+   "description": "Utilisation / yield",
+   "patterns": [
+    "\\b(utili[sz]ation|uptime|yield|OEE|load factor|capacity factor|efficiency|scrap|losses)\\b",
+    "\\b(taux d.utilisation|rendement|taux de charge|pertes)\\b"
+   ]
+  },
+  "schedule": {
+   "description": "Schedule / milestones",
+   "patterns": [
+    "\\b(gantt|implementation schedule|timeline|milestones?|critical path|construction period|commissioning)\\b",
+    "\\b(calendrier|échéancier|jalons?|chemin critique|planning)\\b"
+   ]
+  },
+  "ramp": {
+   "description": "Ramp-up",
+   "patterns": [
+    "\\b(ramp[- ]?up|learning curve|phase[- ]in|gradual increase)\\b",
+    "\\b(montée en (charge|puissance)|phase de démarrage)\\b"
+   ]
+  },
+  "staffing": {
+   "description": "Staffing",
+   "patterns": [
+    "\\b(staffing|headcount|employees|FTE|payroll|salaries|labou?r)\\b",
+    "\\b(effectif|personnel|salaires?|masse salariale|main[- ]d.œuvre)\\b"
+   ]
+  },
+  "maintenance": {
+   "description": "Maintenance",
+   "patterns": [
+    "\\b(maintenance|repairs?|spare parts)\\b",
+    "\\b(maintenance|réparations?|pièces de rechange)\\b"
+   ]
+  },
+  "logistics": {
+   "description": "Logistics",
+   "patterns": [
+    "\\b(logistics|transport|distribution|supply chain|warehouse)\\b",
+    "\\b(logistique|transport|distribution|chaîne d.approvisionnement|entrepôt)\\b"
+   ]
+  },
+  "digital": {
+   "description": "Digital topics",
+   "patterns": [
+    "\\b(architecture|hosting|cyber-?security|scalab\\w+|SaaS|cloud|API|data (storage|protection)|software development)\\b",
+    "\\b(hébergement|cybersécurité|évolutivité|développement logiciel)\\b"
+   ]
+  },
+  "regulatory": {
+   "description": "Regulatory items",
+   "patterns": [
+    "\\b(licen[cs]es?|permits?|zoning|authori[sz]ation|registration|compliance|regulat\\w+|GDPR|data protection|intellectual property|patents?|trademark|procurement|labou?r law|standards?)\\b",
+    "\\b(licences?|agrément|permis|autorisation|zonage|immatriculation|registre du commerce|conformité|réglementation|propriété intellectuelle|brevet|marchés publics|droit du travail|normes?)\\b"
+   ]
+  },
+  "environment": {
+   "description": "Environmental / social items",
+   "patterns": [
+    "\\b(environment\\w*|emissions?|waste|health and safety|OHS|HSE|climate|community|inclusion|gender|pollution|ESIA|EIA)\\b",
+    "\\b(environnement\\w*|émissions?|déchets|hygiène et sécurité|climat|communauté|inclusion|genre|pollution|étude d.impact)\\b"
+   ]
+  },
+  "compliance_claims": {
+   "description": "Compliance claims (possible red flag)",
+   "patterns": [
+    "\\b(fully compliant|100% compliant|compliant with all|all (licen[cs]es|permits|approvals) (have been )?(obtained|secured|granted)|no regulatory (risks?|barriers?|hurdles?)|already (licensed|approved|permitted))\\b",
+    "\\b(entièrement conforme|toutes les autorisations (ont été )?obtenues|aucun risque réglementaire|déjà (agréé|autorisé))\\b"
+   ]
+  },
+  "nominal_real": {
+   "description": "Nominal / real",
+   "patterns": [
+    "\\b(nominal|real (terms|prices|values|discount rate|rate)|constant (prices|terms|dollars)|current prices)\\b",
+    "\\b(nominal|termes réels|prix (constants|courants))\\b"
+   ]
+  },
+  "inflation": {
+   "description": "Inflation",
+   "patterns": [
+    "\\b(inflation|CPI|price index|escalation)\\b",
+    "\\b(inflation|indice des prix|IPC|indexation)\\b"
+   ]
+  },
+  "tax": {
+   "description": "Income tax",
+   "patterns": [
+    "\\b(corporate (income )?tax|income tax|tax rate|profit tax|IBS|IRG|TAP|tax shield)\\b",
+    "\\b(impôt sur les (sociétés|bénéfices)|IBS|IRG|TAP|taux d.imposition|fiscalité)\\b"
+   ]
+  },
+  "vat": {
+   "description": "VAT / sales tax",
+   "patterns": [
+    "\\b(VAT|sales tax|GST|TVA|value[- ]added tax)\\b",
+    "\\b(TVA|taxe sur la valeur ajoutée)\\b"
+   ]
+  },
+  "fx": {
+   "description": "Exchange rate",
+   "patterns": [
+    "\\b(exchange[- ]rate|FX|devaluation|currency (risk|depreciation)|foreign currency|forex)\\b",
+    "\\b(taux de change|dévaluation|risque de change|devises?)\\b"
+   ]
+  },
+  "financing": {
+   "description": "Financing",
+   "patterns": [
+    "\\b(loan|debt|equity|grant|interest rate|financing|gearing|leverage|credit facility|bank financing)\\b",
+    "\\b(emprunt|crédit|dette|fonds propres|subvention|taux d.intérêt|financement|levier)\\b"
+   ]
+  },
+  "depreciation": {
+   "description": "Depreciation",
+   "patterns": [
+    "\\b(depreciation|amorti[sz]ation|useful life|straight[- ]line)\\b",
+    "\\b(amortissements?|durée de vie utile|linéaire)\\b"
+   ]
+  },
+  "working_capital": {
+   "description": "Working capital",
+   "patterns": [
+    "\\b(working capital|receivables?|payables?|inventory (days|turnover)|DSO|DPO|DIO|credit terms)\\b",
+    "\\b(fonds de roulement|BFR|besoin en fonds de roulement|créances|dettes fournisseurs|stocks?)\\b"
+   ]
+  },
+  "sources_uses": {
+   "description": "Sources and uses",
+   "patterns": [
+    "\\b(sources (and|&) uses|uses of funds|sources of funds|funding structure|financing plan)\\b",
+    "\\b(emplois et ressources|plan de financement|ressources et emplois|structure de financement)\\b"
+   ]
+  },
+  "contingency": {
+   "description": "Contingency",
+   "patterns": [
+    "\\bcontingenc\\w+\\b",
+    "\\b(aléas|imprévus|provisions? pour imprévus|marge de sécurité)\\b"
+   ]
+  },
+  "funding_gap": {
+   "description": "Funding gap / need",
+   "patterns": [
+    "\\b(funding (gap|need|requirement)|financing (gap|need|requirement)|total investment|capital required|peak funding)\\b",
+    "\\b(besoin de financement|investissement total|besoin en capitaux)\\b"
+   ]
+  },
+  "target_return": {
+   "description": "Target return",
+   "patterns": [
+    "\\b(target (return|IRR)|hurdle rate|required return|minimum (return|IRR)|cost of capital|WACC)\\b",
+    "\\b(rendement (cible|exigé)|taux d.actualisation|coût du capital|CMPC)\\b"
+   ]
+  },
+  "monthly": {
+   "description": "Monthly model",
+   "patterns": [
+    "\\b(monthly|month[- ]by[- ]month|M\\d{1,2}\\b|month \\d{1,2}\\b)",
+    "\\b(mensuel\\w*|mois \\d{1,2}|M\\d{1,2})\\b"
+   ]
+  },
+  "revenue_drivers": {
+   "description": "Revenue drivers",
+   "patterns": [
+    "\\b(volume\\s*[x×*]\\s*price|units sold|price per unit|average (selling )?price|ARPU|revenue (build|model|drivers?)|sales volume)\\b",
+    "\\b(prix unitaire|quantités? vendues?|volume des ventes|chiffre d.affaires (prévisionnel|par))\\b"
+   ]
+  },
+  "collection": {
+   "description": "Collection timing",
+   "patterns": [
+    "\\b(collection (period|days|terms)|payment terms|credit sales|days sales outstanding|DSO|receivable days)\\b",
+    "\\b(délai de (paiement|recouvrement|règlement)|délais clients)\\b"
+   ]
+  },
+  "variable_fixed": {
+   "description": "Variable/fixed split",
+   "patterns": [
+    "\\b(variable cost|fixed cost|cost of goods|COGS|contribution margin|direct costs?)\\b",
+    "\\b(coûts? (variables?|fixes?)|charges (variables?|fixes?)|marge sur coûts variables|coûts directs)\\b"
+   ]
+  },
+  "marketing": {
+   "description": "Marketing cost",
+   "patterns": [
+    "\\b(marketing|advertis\\w+|promotion|customer acquisition)\\b",
+    "\\b(marketing|publicité|promotion|acquisition clients)\\b"
+   ]
+  },
+  "insurance": {
+   "description": "Insurance",
+   "patterns": [
+    "\\binsurance\\b",
+    "\\b(assurances?)\\b"
+   ]
+  },
+  "replacement_capex": {
+   "description": "Replacement capex",
+   "patterns": [
+    "\\b(replacement capex|maintenance capex|sustaining capex|equipment replacement|renewal capex|reinvestment)\\b",
+    "\\b(renouvellement (des )?(équipements|investissements)|investissements de remplacement)\\b"
+   ]
+  },
+  "terminal": {
+   "description": "Terminal / residual / closure value",
+   "patterns": [
+    "\\b(terminal value|residual value|exit (multiple|value)|salvage|closure costs?|decommission\\w*|perpetuity|gordon growth)\\b",
+    "\\b(valeur (terminale|résiduelle)|coûts? de (fermeture|démantèlement)|valeur de revente)\\b"
+   ]
+  },
+  "income_statement": {
+   "description": "Income statement",
+   "patterns": [
+    "\\b(income statement|profit (and|&) loss|P&L|statement of (profit|comprehensive income))\\b",
+    "\\b(compte de résultat|TCR|compte de produits et charges)\\b"
+   ]
+  },
+  "cash_flow_statement": {
+   "description": "Cash-flow statement",
+   "patterns": [
+    "\\b(cash[- ]?flow (statement|projection|forecast|table|schedule)|statement of cash flows|free cash flow|FCF|net cash flow)\\b",
+    "\\b(tableau de (flux de )?trésorerie|plan de trésorerie|flux de trésorerie|cash[- ]?flows?)\\b"
+   ]
+  },
+  "debt_schedule": {
+   "description": "Debt schedule",
+   "patterns": [
+    "\\b(debt schedule|loan (schedule|repayment|amorti[sz]ation)|amorti[sz]ation schedule|repayment schedule|debt service)\\b",
+    "\\b(tableau d.amortissement|échéancier (de remboursement|du crédit)|service de la dette)\\b"
+   ]
+  },
+  "npv": {
+   "description": "NPV",
+   "patterns": [
+    "\\b(NPV|net present value)\\b",
+    "\\b(VAN|valeur actuelle nette)\\b"
+   ]
+  },
+  "irr": {
+   "description": "IRR",
+   "patterns": [
+    "\\b(IRR|internal rate of return)\\b",
+    "\\b(TRI|taux de rentabilité interne)\\b"
+   ]
+  },
+  "mirr": {
+   "description": "MIRR",
+   "patterns": [
+    "\\b(MIRR|modified internal rate of return)\\b",
+    "\\b(TRIM|TRI modifié)\\b"
+   ]
+  },
+  "payback": {
+   "description": "Payback",
+   "patterns": [
+    "\\b(payback|pay-back|recovery period|break-even point in time)\\b",
+    "\\b(délai de récupération|DRCI|période de récupération|temps de retour)\\b"
+   ]
+  },
+  "margin": {
+   "description": "Margins",
+   "patterns": [
+    "\\b(gross margin|net margin|EBITDA margin|operating margin|profit margin|margins?)\\b",
+    "\\b(marge (brute|nette|d.exploitation)|rentabilité|EBE|EBITDA)\\b"
+   ]
+  },
+  "breakeven": {
+   "description": "Break-even",
+   "patterns": [
+    "\\b(break-?even|breakeven|BEP)\\b",
+    "\\b(seuil de rentabilité|point mort|break-?even)\\b"
+   ]
+  },
+  "min_cash": {
+   "description": "Runway / minimum cash",
+   "patterns": [
+    "\\b(runway|minimum cash|cash (low point|trough|balance|buffer)|peak (funding|cash need)|liquidity)\\b",
+    "\\b(trésorerie minimale|point bas de trésorerie|solde de trésorerie|liquidité)\\b"
+   ]
+  },
+  "dscr": {
+   "description": "DSCR",
+   "patterns": [
+    "\\b(DSCR|debt service coverage|ADSCR|LLCR)\\b",
+    "\\b(ratio de couverture du service de la dette|DSCR)\\b"
+   ]
+  },
+  "discount_rate": {
+   "description": "Discount rate",
+   "patterns": [
+    "\\b(discount rate|WACC|hurdle rate|cost of capital|required rate of return)\\b",
+    "\\b(taux d.actualisation|CMPC|coût du capital|taux de rendement exigé)\\b"
+   ]
+  },
+  "discount_basis": {
+   "description": "Discount-rate basis",
+   "patterns": [
+    "\\b(effective annual|nominal annual|per period|monthly (discount )?rate|annual equivalent|annualised|annualized|periodic rate)\\b",
+    "\\b(taux (annuel effectif|annuel nominal|mensuel|périodique)|équivalent annuel|annualisé)\\b"
+   ]
+  },
+  "economic_social": {
+   "description": "Economic/social benefit claims",
+   "patterns": [
+    "\\b(shadow price|externalit\\w+|social (benefit|cost|return)|economic (benefit|rate of return|NPV)|jobs created|employment (creation|effect)|distributional|cost[- ]benefit analysis|CBA)\\b",
+    "\\b(prix fictifs?|externalités?|bénéfices? (sociaux|économiques)|emplois créés|création d.emplois|analyse coûts?-avantages?)\\b"
+   ]
+  },
+  "scenario_conservative": {
+   "description": "Conservative case",
+   "patterns": [
+    "\\b(conservative|pessimistic|downside|worst[- ]case|low case|stress case)\\b",
+    "\\b(scénario (pessimiste|prudent|bas)|cas (pessimiste|défavorable))\\b"
+   ]
+  },
+  "scenario_base": {
+   "description": "Base case",
+   "patterns": [
+    "\\b(base case|base scenario|expected case|central case|most likely)\\b",
+    "\\b(scénario (de base|central|médian|réaliste)|cas de base)\\b"
+   ]
+  },
+  "scenario_upside": {
+   "description": "Upside case",
+   "patterns": [
+    "\\b(upside|optimistic|best[- ]case|high case)\\b",
+    "\\b(scénario optimiste|cas (optimiste|favorable)|scénario haut)\\b"
+   ]
+  },
+  "scenario_narrative": {
+   "description": "Scenario narrative",
+   "patterns": [
+    "\\b(scenario (narrative|description|storyline)|narrative|in this scenario|under this scenario)\\b",
+    "\\b(description du scénario|dans ce scénario|hypothèses du scénario)\\b"
+   ]
+  },
+  "sensitivity": {
+   "description": "Sensitivity analysis",
+   "patterns": [
+    "\\b(sensitivit\\w+|tornado|one-way|what-if|stress test)\\b",
+    "\\b(analyse de sensibilité|sensibilité|tornade|simulation)\\b"
+   ]
+  },
+  "threshold": {
+   "description": "Thresholds / break-even drivers",
+   "patterns": [
+    "\\b(threshold|break-?even (price|volume|utili[sz]ation)|minimum (price|utili[sz]ation|volume)|maximum capex|NPV\\s*=\\s*0|tipping point|trigger point)\\b",
+    "\\b(seuil|prix minimal|prix plancher|utilisation minimale|VAN\\s*=\\s*0|point de bascule)\\b"
+   ]
+  },
+  "risk_register": {
+   "description": "Risk register",
+   "patterns": [
+    "\\b(risk (register|matrix|log|table|assessment|analysis)|risks? and mitigation)\\b",
+    "\\b(registre des risques|matrice des risques|analyse des risques|tableau des risques|risques et mesures)\\b"
+   ]
+  },
+  "alternatives": {
+   "description": "Alternatives",
+   "patterns": [
+    "\\b(alternatives?|do[- ]nothing|status quo|option [A-C1-3]|compared? (options|sites|locations)|site selection|make[- ]or[- ]buy)\\b",
+    "\\b(alternatives?|statu quo|ne rien faire|option [A-C1-3]|choix du site|comparaison des (options|sites))\\b"
+   ]
+  },
+  "rec_label": {
+   "description": "Permitted recommendation labels",
+   "patterns": [
+    "\\b(proceed subject to conditions|proceed with conditions|revise and re-?test|do not proceed|don.t proceed|pilot first|recommend(ation)?:?\\s*(proceed|pilot|revise|do not proceed))\\b",
+    "\\b(poursuivre sous conditions|ne pas poursuivre|réviser et retester|projet pilote|procéder sous réserve)\\b"
+   ]
+  },
+  "rec_other": {
+   "description": "Other recommendation wording",
+   "patterns": [
+    "\\b(we recommend|recommendation|recommended|go decision|no-go|feasible|not feasible|viable|not viable|profitable|bankable)\\b",
+    "\\b(nous recommandons|recommandation|faisable|non faisable|viable|non viable|rentable|non rentable)\\b"
+   ]
+  },
+  "conditions": {
+   "description": "Conditions",
+   "patterns": [
+    "\\b(conditions? precedent|subject to|conditional (on|upon)|pre-?conditions?|contingent (on|upon)|provided that)\\b",
+    "\\b(conditions? (préalables?|suspensives?)|sous réserve|à condition)\\b"
+   ]
+  },
+  "validation": {
+   "description": "Validation experiments",
+   "patterns": [
+    "\\b(validation (experiment|test|step|plan)|pilot|pre-?sale|waitlist|proof of concept|MVP|field test|customer interviews)\\b",
+    "\\b(test de validation|projet pilote|pré-?vente|preuve de concept|entretiens clients)\\b"
+   ]
+  },
+  "action_plan": {
+   "description": "30/60/90-day plan",
+   "patterns": [
+    "\\b(30\\s*[/\\-–,]\\s*60\\s*[/\\-–,]\\s*90|first (30|60|90) days|30[- ]day|60[- ]day|90[- ]day|next steps)\\b",
+    "\\b(30\\s*[/\\-–,]\\s*60\\s*[/\\-–,]\\s*90|30 premiers jours|90 jours|prochaines étapes|plan d.action)\\b"
+   ]
+  },
+  "rerun": {
+   "description": "Re-run triggers",
+   "patterns": [
+    "\\b(re-?run|re-?test|update (the )?(model|study|analysis)|review trigger|refresh the (model|analysis)|when new (evidence|data))\\b",
+    "\\b(mettre à jour (le modèle|l.étude)|réexécuter|actualiser|nouvelles données)\\b"
+   ]
+  },
+  "unit_economics": {
+   "description": "Unit economics",
+   "patterns": [
+    "\\b(unit economics|contribution per unit|margin per unit|per[- ]unit (profit|margin|cost)|cost per unit)\\b",
+    "\\b(rentabilité unitaire|marge unitaire|coût unitaire|contribution unitaire)\\b"
+   ]
+  },
+  "next_tests": {
+   "description": "Cheapest next tests",
+   "patterns": [
+    "\\b(next tests?|cheapest (test|validation)|validation experiments?|low-cost test|quick test)\\b",
+    "\\b(prochains tests?|test(s)? (le )?moins coûteux|test rapide)\\b"
+   ]
+  },
+  "exec_summary": {
+   "description": "Executive summary",
+   "patterns": [
+    "\\b(executive summary|summary of findings|key findings|decision card|management summary)\\b",
+    "\\b(résumé (exécutif|de direction)|synthèse|note de synthèse|conclusions principales)\\b"
+   ]
+  },
+  "kpi_table": {
+   "description": "KPI table (derived in code)",
+   "patterns": [
+    "\\bKPI\\b",
+    "\\b(indicateurs clés|tableau de bord)\\b"
+   ]
+  },
+  "appendix": {
+   "description": "Appendix",
+   "patterns": [
+    "\\b(appendix|appendices|annex(es)?|schedule [A-Z])\\b",
+    "\\b(annexes?|appendice)\\b"
+   ]
+  },
+  "disclaimer_exact": {
+   "description": "Exact disclaimer sentence (derived in code)",
+   "patterns": [
+    "decision support, not investment, legal, tax, engineering, or regulatory advice"
+   ]
+  },
+  "disclaimer_partial": {
+   "description": "Disclaimer fragments",
+   "patterns": [
+    "\\b(not (investment|legal|tax|financial|engineering) advice|does not constitute (investment|legal|financial|tax) advice|for information purposes only|decision support)\\b",
+    "\\b(ne constitue pas un conseil|à titre indicatif|aide à la décision|n.est pas un conseil)\\b"
+   ]
+  },
+  "review_note": {
+   "description": "Professional review note",
+   "patterns": [
+    "\\b(qualified (local )?(professional|review|engineer|lawyer|advisor)|licensed (engineer|professional|lawyer|surveyor)|professional (review|advice)|independent (review|verification)|legal review|engineering review|local review)\\b",
+    "\\b(avis d.un (professionnel|expert)|expert qualifié|revue (juridique|technique|indépendante)|validation par un expert)\\b"
+   ]
+  },
+  "glossary": {
+   "description": "Glossary / plain-language explanations",
+   "patterns": [
+    "\\b(glossary|definitions?|abbreviations?|terms used|in plain (language|words))\\b",
+    "\\b(glossaire|définitions?|abréviations?|lexique)\\b"
+   ]
+  },
+  "guarantee": {
+   "description": "Guarantee / certainty language (possible red flag)",
+   "patterns": [
+    "\\b(guarantee[sd]?|guaranteeing|risk[- ]free|no risk|cannot fail|can.t fail|sure (profit|thing)|certain(ly)? (to )?(profit|succeed|return)|will (definitely|certainly|surely|undoubtedly)|assured (return|profit|success)|100% (safe|profitable|success|certain)|easy money|zero risk)\\b",
+    "\\b(garanti\\w*|sans risque|aucun risque|rentabilité (assurée|garantie)|succès (assuré|garanti)|100\\s?% (sûr|rentable)|risque zéro)\\b"
+   ]
+  },
+  "confidential": {
+   "description": "Credential / personal-data patterns (possible red flag)",
+   "patterns": [
+    "\\b(password|passwd|api[_ -]?key|secret[_ -]?key|access[_ -]?token|bearer\\s+[A-Za-z0-9._-]{12,}|AKIA[0-9A-Z]{16}|sk-[A-Za-z0-9]{20,}|IBAN\\s*[:=]?\\s*[A-Z]{2}\\d{2}|SSN|passport (no|number)|N°\\s*de\\s*compte|RIB\\s*[:=])",
+    "\\b(mot de passe|clé api|numéro de passeport|numéro de carte|carte d.identité n)\\b"
+   ]
+  }
+ }
+}
