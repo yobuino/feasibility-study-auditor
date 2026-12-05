@@ -1,6 +1,29 @@
 # feasibility-study-auditor
 
-A [Claude skill](https://docs.claude.com) that audits whether an **economic feasibility study, pre-feasibility study, business plan or investment memo** was built to the standard defined by the `economic-feasibility-studies` skill.
+**Check whether a feasibility study or business plan was built to a professional standard, before it reaches a bank, an investor or a board.**
+
+A skill for Claude. It does not judge whether your project is a good idea. It checks that the document was built the way a rigorous study should be.
+
+### What a typical audit finds
+
+On the included sample study ([full report](examples/weak-study/audit_report.md)):
+
+| Claimed in the document | Recomputed by the tool |
+|---|---|
+| NPV 48.5M DZD | 40.8M DZD |
+| IRR 28% | 25.0% |
+| Payback 2.5 years | 3.0 years |
+| Funding sources = uses | 90M vs 105M (does not balance) |
+
+Result: **Does not conform, score 8/100**, with a prioritized list of fixes.
+
+### Why you can trust the result
+
+- **68 checks**, each traced to a rule of the standard, with explicit pass/partial/fail criteria
+- **Every finding cites the document**: each quote is verified by script against the text
+- **Independent recalculation** of NPV, IRR, payback, break-even and DSCR
+- **Score and verdict computed by code**, not written by the AI
+- Open about its limits (see "Known limits" below)
 
 It answers one question: *"Was this document built the way our standard requires?"* It does **not** judge whether the project is a good idea.
 
